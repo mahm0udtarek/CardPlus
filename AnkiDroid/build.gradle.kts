@@ -174,7 +174,9 @@ android {
             versionNameSuffix = "-debug"
             isDebuggable = true
             applicationIdSuffix = ".debug"
-            resValue("string", "app_name", "CardPlus Debug")
+            // The launcher label is CardPlus in every build type; the debug build is told apart by
+            // its package id (com.mahmoudtarek.cardplus.debug) and its "-debug" version name.
+            resValue("string", "app_name", "CardPlus")
             splits.abi.isUniversalApk = true // Build universal APK for debug always
             // Check Crash Reports page on developer wiki for info on ACRA testing
             // buildConfigField "String", "ACRA_URL", '"https://918f7f55-f238-436c-b34f-c8b5f1331fe5-bluemix.cloudant.com/acra-ankidroid/_design/acra-storage/_update/report"'
