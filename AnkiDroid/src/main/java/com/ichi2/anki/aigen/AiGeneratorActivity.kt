@@ -20,6 +20,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.net.toUri
 import androidx.core.text.htmlEncode
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialog
@@ -548,8 +549,8 @@ class AiGeneratorActivity : AppCompatActivity() {
                 exclude()
                 val body = getString(R.string.cardplus_ai_report_issue_body, excerpt)
                 val url =
-                    Uri
-                        .parse("https://github.com/mahm0udtarek/CardPlus/issues/new")
+                    "https://github.com/mahm0udtarek/CardPlus/issues/new"
+                        .toUri()
                         .buildUpon()
                         .appendQueryParameter("title", getString(R.string.cardplus_ai_report_issue_title))
                         .appendQueryParameter("body", body)
