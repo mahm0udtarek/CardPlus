@@ -94,5 +94,8 @@
     <string name="cardplus_ai_report_no_browser">No browser found to open the issue page</string>
     <string name="cardplus_ai_report_issue_title">Offensive or harmful AI output</string>
     <string name="cardplus_ai_report_issue_body">The AI generator produced this item:\n\n%1$s\n\nWhat is wrong with it:</string>
+    <string name="cardplus_privacy_title">Privacy policy</string>
+    <string name="cardplus_privacy_url" translatable="false">https://mahm0udtarek.github.io/CardPlus/privacy</string>
+    <string name="cardplus_privacy_description">How CardPlus handles your data: <a href=\"%1$s\">mahm0udtarek.github.io/CardPlus/privacy</a></string>
 </resources>
 

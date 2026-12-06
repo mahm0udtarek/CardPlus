@@ -104,6 +104,12 @@ class AboutFragment : Fragment(R.layout.fragment_about) {
             movementMethod = LinkMovementMethod.getInstance()
         }
 
+        // Privacy policy
+        binding.privacyDescription.apply {
+            text = getString(R.string.cardplus_privacy_description, getString(R.string.cardplus_privacy_url)).parseAsHtml()
+            movementMethod = LinkMovementMethod.getInstance()
+        }
+
         // Donate text
         if (BuildConfig.SHOW_DONATE_LINKS) {
             val donateLink = getString(R.string.link_opencollective_donate)
