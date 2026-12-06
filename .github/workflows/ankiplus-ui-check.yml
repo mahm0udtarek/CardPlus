@@ -1,4 +1,4 @@
-name: AnkiPlus emulator UI check
+name: CardPlus emulator UI check
 on:
   workflow_dispatch:
     inputs:
@@ -739,7 +739,7 @@ jobs:
               for fn in scen:
                   fn()
               bad = scan_logcat()
-              lines = ["# AnkiPlus emulator UI check", ""]
+              lines = ["# CardPlus emulator UI check", ""]
               for n, st, msg in RESULTS:
                   lines.append("- %s: %s %s" % (n, st, msg))
               lines.append("")
