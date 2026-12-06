@@ -85,5 +85,14 @@
     <string name="cardplus_about_attribution_title">Attribution and disclaimer</string>
     <string name="cardplus_about_attribution"><![CDATA[CardPlus is an unofficial, modified version of <a href=\"%1$s\">AnkiDroid</a>, which is built on Anki. Original work copyright the AnkiDroid contributors and Ankitects Pty Ltd. CardPlus adds a new interface and an AI card generator. Changes are listed in the source code history.<br><br>CardPlus is not affiliated with, endorsed by or sponsored by AnkiDroid, Anki or Ankitects Pty Ltd. \"Anki\" and \"AnkiDroid\" are trademarks of their respective owners and are used here only to describe compatibility.<br><br>AnkiWeb is a third-party sync service operated independently by Ankitects Pty Ltd.]]></string>
     <string name="cardplus_ai_disclaimer">AI-generated content may contain inaccuracies. Review and edit cards before saving.</string>
+    <string name="cardplus_ai_report_action">Report this output</string>
+    <string name="cardplus_ai_report_title">Report this AI output</string>
+    <string name="cardplus_ai_report_message">The item is unchecked so it will not be saved. You can also open a public GitHub issue in the CardPlus project with the item text prefilled. You can edit or cancel it there before anything is sent. Nothing is sent from this app itself.</string>
+    <string name="cardplus_ai_report_exclude_only">Exclude only</string>
+    <string name="cardplus_ai_report_open_issue">Exclude and open issue</string>
+    <string name="cardplus_ai_report_excluded">Item excluded</string>
+    <string name="cardplus_ai_report_no_browser">No browser found to open the issue page</string>
+    <string name="cardplus_ai_report_issue_title">Offensive or harmful AI output</string>
+    <string name="cardplus_ai_report_issue_body">The AI generator produced this item:\n\n%1$s\n\nWhat is wrong with it:</string>
 </resources>
 

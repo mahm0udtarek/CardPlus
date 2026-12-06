@@ -504,10 +504,62 @@ class AiGeneratorActivity : AppCompatActivity() {
             if (c.back.isNotEmpty()) text.addView(AiUi.label(this, c.back, 14f))
             if (c.tags.isNotEmpty()) text.addView(AiUi.label(this, c.tags.joinToString(" ") { "#$it" }, 12f, AiUi.accent(this)))
         }
+        text.addView(
+            AiUi.label(this, getString(R.string.cardplus_ai_report_action), 12f, AiUi.ERROR).apply {
+                setPadding(0, dp(6), 0, dp(6))
+                setOnClickListener { reportItem(opts, index) }
+            },
+        )
         text.setOnClickListener { if (isQuiz) editQuestion(opts, index) else editCard(opts, index) }
         row.addView(box)
         row.addView(text, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
         return row
+    }
+
+    /**
+     * Play's AI-generated content policy asks for an in-app way to report offensive output.
+     * Excluding the item happens on the device. Opening a public GitHub issue is optional,
+     * and the dialog says so before anything leaves the app.
+     */
+    private fun reportItem(
+        opts: GenOptions,
+        index: Int,
+    ) {
+        val isQuiz = opts.type == OutType.QUIZ
+        val excerpt =
+            if (isQuiz) {
+                questions[index].stem
+            } else {
+                cards[index].front
+            }.take(300)
+
+        fun exclude() {
+            checked[index] = false
+            renderPreview(opts, null, 0)
+            showThemedToast(this, getString(R.string.cardplus_ai_report_excluded), true)
+        }
+        AlertDialog
+            .Builder(this)
+            .setTitle(R.string.cardplus_ai_report_title)
+            .setMessage(R.string.cardplus_ai_report_message)
+            .setPositiveButton(R.string.cardplus_ai_report_exclude_only) { _, _ -> exclude() }
+            .setNeutralButton(R.string.cardplus_ai_report_open_issue) { _, _ ->
+                exclude()
+                val body = getString(R.string.cardplus_ai_report_issue_body, excerpt)
+                val url =
+                    Uri
+                        .parse("https://github.com/mahm0udtarek/AnkiPlus/issues/new")
+                        .buildUpon()
+                        .appendQueryParameter("title", getString(R.string.cardplus_ai_report_issue_title))
+                        .appendQueryParameter("body", body)
+                        .build()
+                try {
+                    startActivity(Intent(Intent.ACTION_VIEW, url))
+                } catch (e: android.content.ActivityNotFoundException) {
+                    showThemedToast(this, getString(R.string.cardplus_ai_report_no_browser), true)
+                }
+            }.setNegativeButton(android.R.string.cancel, null)
+            .show()
     }
 
     private fun editCard(
