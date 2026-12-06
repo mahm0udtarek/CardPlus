@@ -27,6 +27,7 @@ import com.google.android.material.button.MaterialButton
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.QuizImport
 import com.ichi2.anki.QuizStore
+import com.ichi2.anki.R
 import com.ichi2.anki.common.utils.android.showThemedToast
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
