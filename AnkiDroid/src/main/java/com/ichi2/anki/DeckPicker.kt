@@ -1657,6 +1657,11 @@ open class DeckPicker :
                 ExportDialogFragment.newInstance().show(supportFragmentManager, "exportDialog")
                 return true
             }
+            R.id.action_local_backup -> {
+                Timber.i("DeckPicker:: Back up to a folder selected")
+                startActivity(Intent(this@DeckPicker, LocalBackupActivity::class.java))
+                return true
+            }
             R.id.action_create_backup -> {
                 Timber.i("DeckPicker::Create backup")
                 createBackup()

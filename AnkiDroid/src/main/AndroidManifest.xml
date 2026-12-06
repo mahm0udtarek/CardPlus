@@ -284,6 +284,11 @@
             android:label="@string/ankiplus_quiz"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|layoutDirection"
             android:exported="false" />
+        <activity
+            android:name="com.ichi2.anki.LocalBackupActivity"
+            android:label="@string/cardplus_backup_title"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden|uiMode|layoutDirection"
+            android:exported="false" />
 
         <activity
             android:name="com.ichi2.anki.CardBrowser"

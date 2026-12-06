@@ -97,5 +97,35 @@
     <string name="cardplus_privacy_title">Privacy policy</string>
     <string name="cardplus_privacy_url" translatable="false">https://mahm0udtarek.github.io/CardPlus/privacy</string>
     <string name="cardplus_privacy_description"><![CDATA[How CardPlus handles your data: <a href="%1$s">mahm0udtarek.github.io/CardPlus/privacy</a>]]></string>
+    <string name="cardplus_backup_menu">Back up to a folder</string>
+    <string name="cardplus_backup_title">Back up to a folder</string>
+    <string name="cardplus_backup_intro">Writes a copy of your deck and your quizzes into a folder you choose, such as one on your SD card or in your own cloud folder. Nothing is uploaded by CardPlus.</string>
+    <string name="cardplus_backup_include">WHAT TO INCLUDE</string>
+    <string name="cardplus_backup_deck_check">Deck package (.apkg)</string>
+    <string name="cardplus_backup_quizzes_check">Quizzes and their progress</string>
+    <string name="cardplus_backup_deck_none">All decks, the whole collection will be exported</string>
+    <string name="cardplus_backup_deck_value">Deck: %1$s</string>
+    <string name="cardplus_backup_change_deck">Change deck</string>
+    <string name="cardplus_backup_all_decks">All decks</string>
+    <string name="cardplus_backup_choose_deck">Deck to back up</string>
+    <string name="cardplus_backup_where">WHERE</string>
+    <string name="cardplus_backup_no_folder">No folder chosen yet</string>
+    <string name="cardplus_backup_choose_folder">Choose folder</string>
+    <string name="cardplus_backup_run">Back up now</string>
+    <string name="cardplus_backup_working">Writing the backup…</string>
+    <string name="cardplus_backup_need_folder">Choose a folder first.</string>
+    <string name="cardplus_backup_need_what">Tick the deck, the quizzes, or both.</string>
+    <string name="cardplus_backup_done">Saved %1$s in %2$s</string>
+    <string name="cardplus_backup_failed">Backup failed: %1$s</string>
+    <string name="cardplus_backup_restore_heading">RESTORE</string>
+    <string name="cardplus_backup_restore_intro">Restores the quizzes from a quiz backup zip. A quiz already on the phone is never replaced: if the same id holds a different quiz, both are kept and the incoming one gets a new name.</string>
+    <string name="cardplus_backup_restore">Restore quizzes from a backup</string>
+    <string name="cardplus_backup_restoring">Reading the backup…</string>
+    <string name="cardplus_backup_restore_unreadable">That file could not be opened.</string>
+    <string name="cardplus_backup_restored">Restored %1$d quizzes.</string>
+    <string name="cardplus_backup_copied">%1$d were kept as new copies because a different quiz already used that id.</string>
+    <string name="cardplus_backup_unchanged">%1$d were already there and left alone.</string>
+    <string name="cardplus_backup_skipped">%1$d entries were skipped.</string>
+    <string name="cardplus_backup_restore_failed">Restore failed: %1$s</string>
 </resources>
 
