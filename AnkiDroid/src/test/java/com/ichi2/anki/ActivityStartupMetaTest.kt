@@ -41,6 +41,8 @@ class ActivityStartupMetaTest : AndroidTest {
                 .filter { it != "com.ichi2.anki.CardBrowserDeepLink" }
                 // AnkiPlus quiz screen: needs a loaded collection and is covered by AnkiPlusLogicTest
                 .filter { it != "com.ichi2.anki.QuizActivity" }
+                // CardPlus folder backup: needs a folder grant to do anything, covered by QuizBackupTest
+                .filter { it != "com.ichi2.anki.LocalBackupActivity" }
                 // ACRA-specific
                 .filter { it != "com.ichi2.anki.analytics.AnkiDroidCrashReportDialog" }
                 .filter { !it.startsWith("androidx") }
