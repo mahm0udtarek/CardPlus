@@ -47,7 +47,7 @@ class QuizStore(
      * is turned into a file name, so an id carrying a path separator or `..` would otherwise let
      * a caller read or write outside the quiz directory.
      */
-    private fun isValidId(id: String) = VALID_ID.matches(id)
+    internal fun isValidId(id: String) = VALID_ID.matches(id)
 
     private fun write(m: Meta) {
         dir.mkdirs()
