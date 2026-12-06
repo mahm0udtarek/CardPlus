@@ -549,7 +549,7 @@ class AiGeneratorActivity : AppCompatActivity() {
                 val body = getString(R.string.cardplus_ai_report_issue_body, excerpt)
                 val url =
                     Uri
-                        .parse("https://github.com/mahm0udtarek/AnkiPlus/issues/new")
+                        .parse("https://github.com/mahm0udtarek/CardPlus/issues/new")
                         .buildUpon()
                         .appendQueryParameter("title", getString(R.string.cardplus_ai_report_issue_title))
                         .appendQueryParameter("body", body)

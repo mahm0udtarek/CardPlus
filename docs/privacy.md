@@ -1,5 +1,6 @@
 ---
 title: CardPlus Privacy Policy
+permalink: /privacy/
 ---
 
 # CardPlus Privacy Policy
@@ -8,7 +9,7 @@ App: CardPlus (`com.mahmoudtarek.cardplus`)
 Developer: Mahmoud Tarek
 Last updated: 2026-12-06
 
-CardPlus is an unofficial, modified version of the open-source AnkiDroid flashcard app. It is not affiliated with, endorsed by or sponsored by AnkiDroid, Anki or Ankitects Pty Ltd. Source code: https://github.com/mahm0udtarek/AnkiPlus
+CardPlus is an unofficial, modified version of the open-source AnkiDroid flashcard app. It is not affiliated with, endorsed by or sponsored by AnkiDroid, Anki or Ankitects Pty Ltd. Source code: https://github.com/mahm0udtarek/CardPlus
 
 ## Summary
 
@@ -45,6 +46,10 @@ Nothing is sent until you start a generation. The text is processed by that prov
 
 CardPlus does not send crash reports or usage statistics to anyone. The crash reporting and analytics code inherited from AnkiDroid is switched off: it has no server address and no measurement ID, and there is no setting that turns it on. If the app crashes, the details stay on your device.
 
+## Reporting AI output
+
+The AI preview screen has a "Report this output" action under each generated item. It unchecks the item so it is not saved, on the device. It can also open a GitHub issue in your own browser with the item text filled in, which you can edit or cancel before anything is sent. The app itself sends nothing.
+
 ## Permissions
 
 - Internet and network state: sync, AI generation and downloading shared decks.
@@ -71,7 +76,7 @@ CardPlus is released under the GPL-3.0 and AGPL-3.0 licenses, as is the software
 
 ## Contact
 
-Open an issue at https://github.com/mahm0udtarek/AnkiPlus/issues. <!-- TODO before Play submission: add a developer contact email here; Play requires one. -->
+Email: Tmahmoud35526@gmail.com. You can also open an issue at https://github.com/mahm0udtarek/CardPlus/issues.
 
 ## Changes
 
