@@ -20,6 +20,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.edit
 import androidx.core.net.toUri
 import androidx.lifecycle.lifecycleScope
 import anki.generic.Empty
@@ -31,6 +32,7 @@ import com.ichi2.anki.common.time.TimeManager
 import com.ichi2.anki.common.utils.android.showThemedToast
 import com.ichi2.anki.export.Filename
 import com.ichi2.anki.libanki.exportAnkiPackage
+import com.ichi2.utils.openInputStreamSafe
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -72,7 +74,7 @@ class LocalBackupActivity : AppCompatActivity() {
                 Timber.w(e, "LocalBackup: the folder grant could not be persisted")
             }
             tree = uri
-            prefs.edit().putString(KEY_TREE, uri.toString()).apply()
+            prefs.edit { putString(PREF_TREE, uri.toString()) }
             folderValue.text = folderName(uri)
         }
 
@@ -84,9 +86,9 @@ class LocalBackupActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        deckId = prefs.getLong(KEY_DECK, ALL_DECKS)
-        deckName = prefs.getString(KEY_DECK_NAME, "").orEmpty()
-        prefs.getString(KEY_TREE, null)?.let { tree = it.toUri() }
+        deckId = prefs.getLong(PREF_DECK, ALL_DECKS)
+        deckName = prefs.getString(PREF_DECK_NAME, "").orEmpty()
+        prefs.getString(PREF_TREE, null)?.let { tree = it.toUri() }
 
         val col =
             AiUi.column(this).apply {
@@ -121,7 +123,7 @@ class LocalBackupActivity : AppCompatActivity() {
         runButton = AiUi.button(this, getString(R.string.cardplus_backup_run), true) { runBackup() }
         col.addView(runButton)
         result =
-            AiUi.label(this, prefs.getString(KEY_LAST_RESULT, "").orEmpty(), 14f, AiUi.MUTED).apply {
+            AiUi.label(this, prefs.getString(PREF_LAST_RESULT, "").orEmpty(), 14f, AiUi.MUTED).apply {
                 setPadding(0, AiUi.dp(this@LocalBackupActivity, 4), 0, AiUi.dp(this@LocalBackupActivity, 12))
             }
         col.addView(result)
@@ -211,11 +213,10 @@ class LocalBackupActivity : AppCompatActivity() {
                         deckId = deck.id
                         deckName = deck.name
                     }
-                    prefs
-                        .edit()
-                        .putLong(KEY_DECK, deckId)
-                        .putString(KEY_DECK_NAME, deckName)
-                        .apply()
+                    prefs.edit {
+                        putLong(PREF_DECK, deckId)
+                        putString(PREF_DECK_NAME, deckName)
+                    }
                     deckValue.text = deckText()
                 }.show()
         }
@@ -244,14 +245,14 @@ class LocalBackupActivity : AppCompatActivity() {
                 if (includeQuizzes.isChecked) written.add(writeQuizzes(uri, stamp, now))
                 val message = getString(R.string.cardplus_backup_done, written.joinToString(", "), folderName(uri))
                 result.text = message
-                prefs.edit().putString(KEY_LAST_RESULT, message).apply()
+                prefs.edit { putString(PREF_LAST_RESULT, message) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
                 Timber.w(e, "LocalBackup: the backup failed")
                 val message = getString(R.string.cardplus_backup_failed, e.message ?: e.javaClass.simpleName)
                 result.text = message
-                prefs.edit().putString(KEY_LAST_RESULT, message).apply()
+                prefs.edit { putString(PREF_LAST_RESULT, message) }
             } finally {
                 working = false
                 runButton.isEnabled = true
@@ -339,7 +340,7 @@ class LocalBackupActivity : AppCompatActivity() {
                 val restored =
                     withContext(Dispatchers.IO) {
                         val input =
-                            contentResolver.openInputStream(uri)
+                            contentResolver.openInputStreamSafe(uri)
                                 ?: throw IOException(getString(R.string.cardplus_backup_restore_unreadable))
                         input.use { QuizBackup(quizDir).restore(it) }
                     }
@@ -360,10 +361,10 @@ class LocalBackupActivity : AppCompatActivity() {
 
     companion object {
         private const val PREFS = "local_backup"
-        private const val KEY_TREE = "tree"
-        private const val KEY_DECK = "deck"
-        private const val KEY_DECK_NAME = "deck_name"
-        private const val KEY_LAST_RESULT = "last_result"
+        private const val PREF_TREE = "tree"
+        private const val PREF_DECK = "deck"
+        private const val PREF_DECK_NAME = "deck_name"
+        private const val PREF_LAST_RESULT = "last_result"
         private const val ALL_DECKS = -1L
     }
 }
