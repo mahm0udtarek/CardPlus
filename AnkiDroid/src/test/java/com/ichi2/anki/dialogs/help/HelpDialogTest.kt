@@ -14,7 +14,6 @@ import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
 import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.ichi2.anki.AnkiDroidApp
-import com.ichi2.anki.BuildConfig
 import com.ichi2.anki.CommonString
 import com.ichi2.anki.R
 import com.ichi2.anki.dialogs.help.HelpItem.Action.Rate
@@ -57,8 +56,7 @@ class HelpDialogTest {
     fun `Help contains the expected items at start`() {
         // checking the support menu
         val expectedSupportItems =
-            listOfNotNull(
-                CommonString.help_item_support_opencollective_donate.takeIf { BuildConfig.SHOW_DONATE_LINKS },
+            listOf(
                 CommonString.multimedia_editor_trans_translate,
                 CommonString.help_item_support_develop_ankidroid,
                 CommonString.help_item_support_rate_ankidroid,
@@ -77,7 +75,6 @@ class HelpDialogTest {
             listOf(
                 CommonString.help_title_using_ankidroid,
                 CommonString.help_title_get_help,
-                CommonString.help_title_community,
                 CommonString.help_title_privacy,
             )
         val actualHelpItems =
@@ -115,32 +112,14 @@ class HelpDialogTest {
     @Test
     fun `Help menu handles submenus correctly`() {
         withHelpDialog {
-            onView(withText(CommonString.help_title_community)).inRoot(isDialog()).perform(click())
-            // check that the expected six children are shown
-            onView(withText(CommonString.help_item_discord))
-                .inRoot(isDialog())
-                .check(matches(isDisplayed()))
-            onView(withText(CommonString.help_item_reddit))
-                .inRoot(isDialog())
-                .check(matches(isDisplayed()))
-            onView(withText(CommonString.help_item_facebook))
-                .inRoot(isDialog())
-                .check(matches(isDisplayed()))
-            onView(withText(CommonString.help_item_mailing_list))
-                .inRoot(isDialog())
-                .check(matches(isDisplayed()))
-            onView(withText(CommonString.help_item_twitter))
-                .inRoot(isDialog())
-                .check(matches(isDisplayed()))
-            onView(withText(CommonString.help_item_anki_forums))
+            onView(withText(CommonString.help_title_get_help)).inRoot(isDialog()).perform(click())
+            // the section shows its child
+            onView(withText(CommonString.help_item_report_bug))
                 .inRoot(isDialog())
                 .check(matches(isDisplayed()))
             // press back
             pressBackUnconditionally()
-            // check that the expected initial four menu items are shown
-            onView(withText(CommonString.help_title_community))
-                .inRoot(isDialog())
-                .check(matches(isDisplayed()))
+            // check that the expected initial three menu items are shown
             onView(withText(CommonString.help_title_get_help))
                 .inRoot(isDialog())
                 .check(matches(isDisplayed()))
@@ -156,27 +135,27 @@ class HelpDialogTest {
     @Test
     fun `Help menu survives recreating its view`() {
         withHelpDialog { scenario ->
-            onView(withText(CommonString.help_title_community)).inRoot(isDialog()).check(matches(isDisplayed()))
+            onView(withText(CommonString.help_title_get_help)).inRoot(isDialog()).check(matches(isDisplayed()))
 
             scenario.moveToState(Lifecycle.State.CREATED)
             scenario.moveToState(Lifecycle.State.RESUMED)
 
-            onView(withText(CommonString.help_title_community)).inRoot(isDialog()).check(matches(isDisplayed()))
+            onView(withText(CommonString.help_title_get_help)).inRoot(isDialog()).check(matches(isDisplayed()))
         }
     }
 
     @Test
     fun `Help submenu and back navigation survive recreating the view`() {
         withHelpDialog { scenario ->
-            onView(withText(CommonString.help_title_community)).inRoot(isDialog()).perform(click())
-            onView(withText(CommonString.help_item_discord)).inRoot(isDialog()).check(matches(isDisplayed()))
+            onView(withText(CommonString.help_title_get_help)).inRoot(isDialog()).perform(click())
+            onView(withText(CommonString.help_item_report_bug)).inRoot(isDialog()).check(matches(isDisplayed()))
 
             scenario.moveToState(Lifecycle.State.CREATED)
             scenario.moveToState(Lifecycle.State.RESUMED)
 
-            onView(withText(CommonString.help_item_discord)).inRoot(isDialog()).check(matches(isDisplayed()))
+            onView(withText(CommonString.help_item_report_bug)).inRoot(isDialog()).check(matches(isDisplayed()))
             pressBackUnconditionally()
-            onView(withText(CommonString.help_title_community)).inRoot(isDialog()).check(matches(isDisplayed()))
+            onView(withText(CommonString.help_title_get_help)).inRoot(isDialog()).check(matches(isDisplayed()))
         }
     }
 

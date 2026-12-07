@@ -63,10 +63,6 @@ class MoreFragment : Fragment(R.layout.fragment_more) {
             Analytics.send(LinkClicked(LinkAction.OPENED_GET_HELP))
             openHelpSection(CommonString.help_title_get_help)
         }
-        binding.moreHelpCommunity.setOnClickListener {
-            Analytics.send(LinkClicked(LinkAction.OPENED_COMMUNITY))
-            openHelpSection(CommonString.help_title_community)
-        }
         binding.moreHelpPrivacy.setOnClickListener {
             Analytics.send(LinkClicked(LinkAction.OPENED_PRIVACY))
             openHelpSection(CommonString.help_title_privacy)

@@ -269,30 +269,6 @@
             </LinearLayout>
 
             <LinearLayout
-                android:id="@+id/more_help_community"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:minHeight="48dp"
-                android:paddingHorizontal="16dp">
-
-                <ImageView
-                    android:importantForAccessibility="no"
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:layout_marginEnd="16dp"
-                    app:srcCompat="@drawable/ic_people_black_24dp"
-                    app:tint="?attr/colorOnSurfaceVariant" />
-
-                <com.ichi2.ui.FixedTextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/help_title_community"
-                    android:textAppearance="?attr/textAppearanceBodyLarge" />
-            </LinearLayout>
-
-            <LinearLayout
                 android:id="@+id/more_help_privacy"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
