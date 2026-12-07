@@ -97,7 +97,7 @@
     <string name="cardplus_privacy_title">Privacy policy</string>
     <string name="cardplus_privacy_url" translatable="false">https://mahm0udtarek.github.io/CardPlus/privacy</string>
     <string name="cardplus_privacy_description"><![CDATA[How CardPlus handles your data: <a href="%1$s">mahm0udtarek.github.io/CardPlus/privacy</a>]]></string>
-    <string name="cardplus_backup_title">Back up to a folder</string>
+    <string name="cardplus_backup_title" maxLength="28">Back up to a folder</string>
     <string name="cardplus_backup_intro">Writes a copy of your deck and your quizzes into a folder you choose, such as one on your SD card or in your own cloud folder. Nothing is uploaded by CardPlus.</string>
     <string name="cardplus_backup_include">WHAT TO INCLUDE</string>
     <string name="cardplus_backup_deck_check">Deck package (.apkg)</string>
