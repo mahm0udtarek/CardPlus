@@ -146,8 +146,6 @@
     <string name="help_item_anki_manual">𐌰𐌽𐌺𐌴𐌹 𐌷𐌰𐌽𐌳𐌿𐌱𐍉𐌺𐍉𐍃</string>
     <string name="help_item_ankidroid_faq">𐌰𐌽𐌺𐌴𐌹𐌳𐍂𐌰𐌿𐌳 FAQ</string>
     <string name="help_title_get_help">𐌷𐌹𐌻𐍀𐌰 𐌽𐌹𐌼𐌰𐌽</string>
-    <string name="help_item_mailing_list">𐍅𐌹𐌺𐍉 𐌴-𐌼𐌴𐌻</string>
-    <string name="help_item_reddit">𐍂𐌰𐌹𐌳𐌳𐌹𐍄</string>
     <string name="help_item_report_bug">Report a bug</string>
     <string name="help_title_support_ankidroid" maxLength="28">𐌰𐌽𐌺𐌴𐌹𐌳𐍂𐌰𐌿𐌳 𐍃𐍄𐍉𐌳𐌾𐌰𐌽</string>
     <string name="help_item_support_opencollective_donate">𐌰𐌽𐌳𐍃𐍄𐌰𐌻𐌳𐌰𐌽</string>
@@ -155,11 +153,6 @@
     <string name="help_item_support_rate_ankidroid">𐍅𐌰𐌹𐍂𐌸𐍉𐌽</string>
     <string name="help_item_support_other_ankidroid">𐌰𐌽𐌸𐌰𐍂</string>
     <string name="multimedia_editor_trans_translate">𐌲𐌰𐍃𐌺𐌴𐌹𐍂𐌾𐌰𐌽</string>
-    <string name="help_title_community">𐌲𐌰𐌼𐌰𐌹𐌽𐌳𐌿𐌸𐍃</string>
-    <string name="help_item_anki_forums">𐌰𐌽𐌺𐌴𐌹 𐌼𐌰𐌸𐌻𐌰</string>
-    <string name="help_item_discord">𐌳𐌹𐍃𐌺𐌰𐌿𐍂𐌳</string>
-    <string name="help_item_facebook">𐍆𐌴𐍃𐌱𐌿𐌺</string>
-    <string name="help_item_twitter">𐍄𐍅𐌹𐍄𐍄𐌰𐌹𐍂</string>
     <string name="help_title_privacy">𐍃𐌿𐌽𐌳𐍂𐌰𐌻𐌴𐌹𐌺𐌴𐌹</string>
     <string name="help_item_ankidroid_privacy_policy">𐌰𐌽𐌺𐌴𐌹𐌳𐍂𐌰𐌿𐌳𐍃 𐌲𐌰𐍂𐌴𐌳𐌴𐌹𐌽𐍃 𐍃𐌿𐌽𐌳𐍂𐌰𐌻𐌴𐌹𐌺𐌴𐌹𐌽𐍃</string>
     <string name="help_item_ankiweb_privacy_policy">𐌰𐌽𐌺𐌴𐌹𐌳𐍂𐌰𐌿𐌳𐍃 𐌲𐌰𐍂𐌴𐌳𐌴𐌹𐌽𐍃 𐍃𐌿𐌽𐌳𐍂𐌰𐌻𐌴𐌹𐌺𐌴𐌹𐌽𐍃</string>

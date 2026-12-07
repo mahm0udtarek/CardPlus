@@ -152,8 +152,6 @@
     <string name="help_item_anki_manual">Návod Anki</string>
     <string name="help_item_ankidroid_faq">AnkiDroid časté otázky</string>
     <string name="help_title_get_help">Vyhľadať pomoc</string>
-    <string name="help_item_mailing_list">Zoznam adries</string>
-    <string name="help_item_reddit">Reddit</string>
     <string name="help_item_report_bug">Nahlásiť chybu</string>
     <string name="help_title_support_ankidroid" maxLength="28">Podporte AnkiDroid</string>
     <string name="help_item_support_opencollective_donate">Prispejte</string>
@@ -161,11 +159,6 @@
     <string name="help_item_support_rate_ankidroid">Ohodnotiť</string>
     <string name="help_item_support_other_ankidroid">Ďalšie</string>
     <string name="multimedia_editor_trans_translate">Preložiť</string>
-    <string name="help_title_community">Komunita</string>
-    <string name="help_item_anki_forums">Fórum Anki</string>
-    <string name="help_item_discord">Discord</string>
-    <string name="help_item_facebook">Facebook</string>
-    <string name="help_item_twitter">Twitter</string>
     <string name="help_title_privacy">Súkromie</string>
     <string name="help_item_ankidroid_privacy_policy">Zásady ochrany osobných údajov AnkiDroid</string>
     <string name="help_item_ankiweb_privacy_policy">Zásady ochrany osobných údajov AnkiWeb</string>

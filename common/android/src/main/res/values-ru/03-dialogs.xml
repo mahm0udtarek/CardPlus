@@ -153,8 +153,6 @@
     <string name="help_item_anki_manual">Руководство Anki</string>
     <string name="help_item_ankidroid_faq">Частые вопросы об AnkiDroid</string>
     <string name="help_title_get_help">Поддержка</string>
-    <string name="help_item_mailing_list">Список рассылки</string>
-    <string name="help_item_reddit">Reddit</string>
     <string name="help_item_report_bug">Сообщить об ошибке</string>
     <string name="help_title_support_ankidroid" maxLength="28">Помочь AnkiDroid</string>
     <string name="help_item_support_opencollective_donate">Пожертвовать</string>
@@ -162,11 +160,6 @@
     <string name="help_item_support_rate_ankidroid">Оценить</string>
     <string name="help_item_support_other_ankidroid">Другое</string>
     <string name="multimedia_editor_trans_translate">Перевести</string>
-    <string name="help_title_community">Сообщество</string>
-    <string name="help_item_anki_forums">Форум Anki</string>
-    <string name="help_item_discord">Discord</string>
-    <string name="help_item_facebook">Facebook</string>
-    <string name="help_item_twitter">Twitter</string>
     <string name="help_title_privacy">Приватность</string>
     <string name="help_item_ankidroid_privacy_policy">Политика конфиденциальности AnkiDroid</string>
     <string name="help_item_ankiweb_privacy_policy">Политика конфиденциальности AnkiWeb</string>

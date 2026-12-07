@@ -146,8 +146,6 @@
     <string name="help_item_anki_manual">Patnubay sa Anki</string>
     <string name="help_item_ankidroid_faq">AnkiDroid FAQ</string>
     <string name="help_title_get_help">Humingi ng Tulong</string>
-    <string name="help_item_mailing_list">Mailing list</string>
-    <string name="help_item_reddit">Reddit</string>
     <string name="help_item_report_bug">Report a bug</string>
     <string name="help_title_support_ankidroid" maxLength="28">Suportahan ang AnkiDroid</string>
     <string name="help_item_support_opencollective_donate">Maghandog</string>
@@ -155,11 +153,6 @@
     <string name="help_item_support_rate_ankidroid">I-rate</string>
     <string name="help_item_support_other_ankidroid">Iba pa</string>
     <string name="multimedia_editor_trans_translate">Isalin</string>
-    <string name="help_title_community">Komunidad</string>
-    <string name="help_item_anki_forums">Anki forums</string>
-    <string name="help_item_discord">Discord</string>
-    <string name="help_item_facebook">Facebook</string>
-    <string name="help_item_twitter">Twitter</string>
     <string name="help_title_privacy">Praybasi</string>
     <string name="help_item_ankidroid_privacy_policy">AnkiDroid privacy policy</string>
     <string name="help_item_ankiweb_privacy_policy">AnkiWeb privacy policy</string>

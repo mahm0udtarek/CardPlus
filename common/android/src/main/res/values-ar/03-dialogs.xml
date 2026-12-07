@@ -158,8 +158,6 @@
     <string name="help_item_anki_manual">دليل آنكي</string>
     <string name="help_item_ankidroid_faq">أسئلة متكررة عن آنكي درويد</string>
     <string name="help_title_get_help">الحصول على مساعدة</string>
-    <string name="help_item_mailing_list">القائمة البريدية</string>
-    <string name="help_item_reddit">Reddit</string>
     <string name="help_item_report_bug">الإبلاغ عن خلل</string>
     <string name="help_title_support_ankidroid" maxLength="28">إدعم آنكي درويد</string>
     <string name="help_item_support_opencollective_donate">تبرع</string>
@@ -167,11 +165,6 @@
     <string name="help_item_support_rate_ankidroid">تقييم</string>
     <string name="help_item_support_other_ankidroid">غير ذلك</string>
     <string name="multimedia_editor_trans_translate">ترجمة</string>
-    <string name="help_title_community">المجتمع</string>
-    <string name="help_item_anki_forums">منتديات آنكي</string>
-    <string name="help_item_discord">Discord</string>
-    <string name="help_item_facebook">فيسبوك</string>
-    <string name="help_item_twitter">تويتر</string>
     <string name="help_title_privacy">الخصوصية</string>
     <string name="help_item_ankidroid_privacy_policy">سياسة خصوصية آنكي درويد</string>
     <string name="help_item_ankiweb_privacy_policy">سياسة خصوصية آنكي ويب</string>

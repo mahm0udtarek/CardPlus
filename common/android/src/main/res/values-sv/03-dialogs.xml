@@ -146,8 +146,6 @@
     <string name="help_item_anki_manual">Anki-handboken</string>
     <string name="help_item_ankidroid_faq">AnkiDroid FAQ</string>
     <string name="help_title_get_help">Få hjälp</string>
-    <string name="help_item_mailing_list">E-postlista</string>
-    <string name="help_item_reddit">Reddit</string>
     <string name="help_item_report_bug">Rapportera en bugg</string>
     <string name="help_title_support_ankidroid" maxLength="28">Stöd AnkiDroid</string>
     <string name="help_item_support_opencollective_donate">Donera</string>
@@ -155,11 +153,6 @@
     <string name="help_item_support_rate_ankidroid">Betygsätt</string>
     <string name="help_item_support_other_ankidroid">Övrigt</string>
     <string name="multimedia_editor_trans_translate">Översätt</string>
-    <string name="help_title_community">Community</string>
-    <string name="help_item_anki_forums">Anki-forum</string>
-    <string name="help_item_discord">Discord</string>
-    <string name="help_item_facebook">Facebook</string>
-    <string name="help_item_twitter">Twitter</string>
     <string name="help_title_privacy">Sekretess</string>
     <string name="help_item_ankidroid_privacy_policy">AnkiDroid Sekretesspolicy</string>
     <string name="help_item_ankiweb_privacy_policy">AnkiWeb Sekretesspolicy</string>

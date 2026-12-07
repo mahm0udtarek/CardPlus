@@ -143,8 +143,6 @@
     <string name="help_item_anki_manual">Anki 用戶手冊</string>
     <string name="help_item_ankidroid_faq">AnkiDroid 常見問題集</string>
     <string name="help_title_get_help">取得幫助</string>
-    <string name="help_item_mailing_list">郵件清單</string>
-    <string name="help_item_reddit">Reddit</string>
     <string name="help_item_report_bug">回報錯誤</string>
     <string name="help_title_support_ankidroid" maxLength="28">支援 AnkiDroid</string>
     <string name="help_item_support_opencollective_donate">捐贈</string>
@@ -152,11 +150,6 @@
     <string name="help_item_support_rate_ankidroid">評分</string>
     <string name="help_item_support_other_ankidroid">其他</string>
     <string name="multimedia_editor_trans_translate">翻譯</string>
-    <string name="help_title_community">社群</string>
-    <string name="help_item_anki_forums">Anki 論壇</string>
-    <string name="help_item_discord">Discord</string>
-    <string name="help_item_facebook">Facebook</string>
-    <string name="help_item_twitter">Twitter</string>
     <string name="help_title_privacy">隱私權</string>
     <string name="help_item_ankidroid_privacy_policy">AnkiDroid隱私政策</string>
     <string name="help_item_ankiweb_privacy_policy">AnkiWeb 隱私政策</string>

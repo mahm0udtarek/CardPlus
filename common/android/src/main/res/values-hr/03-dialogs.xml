@@ -149,8 +149,6 @@
     <string name="help_item_anki_manual">Anki priručnik</string>
     <string name="help_item_ankidroid_faq">AnkiDroid FAQ</string>
     <string name="help_title_get_help">Zatraži pomoć</string>
-    <string name="help_item_mailing_list">Mailing lista</string>
-    <string name="help_item_reddit">Reddit</string>
     <string name="help_item_report_bug">Prijavi grešku</string>
     <string name="help_title_support_ankidroid" maxLength="28">Podrži AnkiDroid</string>
     <string name="help_item_support_opencollective_donate">Doniraj</string>
@@ -158,11 +156,6 @@
     <string name="help_item_support_rate_ankidroid">Ocijeni</string>
     <string name="help_item_support_other_ankidroid">Ostalo</string>
     <string name="multimedia_editor_trans_translate">Prevedi</string>
-    <string name="help_title_community">Zajednica</string>
-    <string name="help_item_anki_forums">Anki forumi</string>
-    <string name="help_item_discord">Discord</string>
-    <string name="help_item_facebook">Facebook</string>
-    <string name="help_item_twitter">Twitter</string>
     <string name="help_title_privacy">Privatnost</string>
     <string name="help_item_ankidroid_privacy_policy">AnkiDroid polica privatnosti</string>
     <string name="help_item_ankiweb_privacy_policy">AnkiWeb polica privatnosti</string>
