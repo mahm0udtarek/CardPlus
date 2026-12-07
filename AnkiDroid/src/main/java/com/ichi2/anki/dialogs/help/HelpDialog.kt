@@ -13,7 +13,6 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import com.ichi2.anki.AnkiDroidApp
-import com.ichi2.anki.BuildConfig
 import com.ichi2.anki.CommonString
 import com.ichi2.anki.R
 import com.ichi2.anki.analytics.AnalyticsDialogFragment
@@ -148,7 +147,6 @@ class HelpDialog : AnalyticsDialogFragment() {
             val actualMenuItems =
                 supportMenuItems
                     .filterNot { it.action is Rate && !canRateApp }
-                    .filterNot { it.analyticsId == LinkAction.OPENED_DONATE && !BuildConfig.SHOW_DONATE_LINKS }
             return HelpDialog().apply {
                 arguments =
                     Bundle().apply {
@@ -245,13 +243,6 @@ internal val mainHelpMenuItems =
 @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
 internal val supportMenuItems =
     arrayOf(
-        HelpItem(
-            titleResId = CommonString.help_item_support_opencollective_donate,
-            iconResId = R.drawable.ic_round_favorite_24,
-            analyticsId = LinkAction.OPENED_DONATE,
-            id = 5,
-            action = OpenUrlResource(R.string.link_opencollective_donate),
-        ),
         HelpItem(
             titleResId = CommonString.multimedia_editor_trans_translate,
             iconResId = R.drawable.ic_language_black_24dp,

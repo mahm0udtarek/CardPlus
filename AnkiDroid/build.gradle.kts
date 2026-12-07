@@ -121,8 +121,8 @@ android {
         buildConfigField("Boolean", "ENABLE_LEAK_CANARY", "false")
         buildConfigField("String", "GIT_COMMIT_HASH", "\"${gitCommitHash.get()}\"")
         buildConfigField("long", "BUILD_TIME", buildTimeMillis.get())
-        // whether UI elements linking to external donation pages are shown ('play' hides them)
-        buildConfigField("Boolean", "SHOW_DONATE_LINKS", "true")
+        // CardPlus ships no donation links: no flavour turns this back on
+        buildConfigField("Boolean", "SHOW_DONATE_LINKS", "false")
         resValue("string", "app_name", "CardPlus")
 
         // The version number is of the form:
