@@ -16,6 +16,8 @@ is and where it differs.
   translation at https://crowdin.com/project/ankidroid instead of editing the `values-*` folders
   here, where the fix would not reach the translators and the next translation update from
   AnkiDroid would replace it.
+- AI use is covered by [AI_POLICY.md](AI_POLICY.md). A commit message or comment written with an AI
+  tool carries an `Assisted-by:` trailer.
 
 ## Fork and branch
 
