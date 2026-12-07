@@ -36,8 +36,6 @@ import com.ichi2.utils.toRGBHex
 import dev.androidbroadcast.vbpd.viewBinding
 import timber.log.Timber
 
-private const val CHANGE_LOG_URL = "https://docs.ankidroid.org/changelog.html"
-
 /**
  * Shows an about box, which is a small HTML page.
  *
@@ -172,12 +170,8 @@ class Info :
                     view: WebView?,
                     request: WebResourceRequest?,
                 ): Boolean {
-                    // Excludes the url that are opened inside the changelog.html
-                    // and redirect the user to the browser
+                    // links open in the browser rather than inside the changelog view
                     val url = request?.url?.toString() ?: return false
-                    if (url == CHANGE_LOG_URL) {
-                        return false
-                    }
                     this@Info.openUrl(url)
                     return true
                 }
