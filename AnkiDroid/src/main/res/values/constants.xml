@@ -84,16 +84,16 @@
     <string name="link_market">market://details?id=com.ichi2.anki</string>
     <string name="link_market_kindle">http://www.amazon.com/gp/mas/dl/android?p=com.ichi2.anki</string>
     <string name="link_translation">https://crowdin.net/project/ankidroid</string>
-    <string name="link_contribution">https://github.com/ankidroid/Anki-Android/wiki/Contributing</string>
+    <string name="link_contribution">https://github.com/mahm0udtarek/CardPlus</string>
     <string name="link_contributors">https://github.com/ankidroid/Anki-Android#credits</string>
-    <string name="link_help">https://docs.ankidroid.org/help.html</string>
+    <string name="link_help">https://github.com/mahm0udtarek/CardPlus/issues</string>
     <string name="link_tts">https://docs.ankiweb.net/templates/fields.html#text-to-speech-for-individual-fields</string>
     <string name="link_manual">https://docs.ankidroid.org/manual.html</string>
-    <string name="link_help_ja">https://docs.ankidroid.org/help-ja.html</string>
+    <string name="link_help_ja">https://github.com/mahm0udtarek/CardPlus/issues</string>
     <string name="link_manual_ja">https://docs.ankidroid.org/manual-ja.html</string>
-    <string name="link_help_zh">https://docs.ankidroid.org/help-zh.html</string>
+    <string name="link_help_zh">https://github.com/mahm0udtarek/CardPlus/issues</string>
     <string name="link_manual_zh">https://docs.ankidroid.org/manual-zh.html</string>
-    <string name="link_help_ar">https://docs.ankidroid.org/help-ar.html</string>
+    <string name="link_help_ar">https://github.com/mahm0udtarek/CardPlus/issues</string>
     <string name="link_manual_ar">https://docs.ankidroid.org/manual-ar.html</string>
     <string name="link_manual_note_format_toolbar">https://docs.ankidroid.org/manual.html#noteFormattingToolbar</string>
     <string name="link_manual_browser_find_replace">https://docs.ankiweb.net/browsing.html#find-and-replace</string>
@@ -121,7 +121,7 @@
     <string name="link_discord">https://discord.gg/qjzcRTx</string>
     <string name="link_facebook">https://www.facebook.com/AnkiDroid/</string>
     <string name="link_twitter">https://twitter.com/ankidroid</string>
-    <string name="link_ankidroid_development_guide">https://github.com/ankidroid/Anki-Android/wiki/Development-Guide</string>
+    <string name="link_ankidroid_development_guide">https://github.com/mahm0udtarek/CardPlus</string>
     <string name="link_ankidroid_faq">https://github.com/ankidroid/Anki-Android/wiki/FAQ</string>
     <string name="link_opencollective_donate">https://opencollective.com/ankidroid/contribute</string>
     <string name="link_distributions">https://apps.ankiweb.net/#download</string>
