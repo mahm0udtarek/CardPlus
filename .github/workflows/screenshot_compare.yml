@@ -23,7 +23,10 @@ on:
   push:
     branches:
       - main
+    # A markdown-only change cannot change a screenshot.
+    paths-ignore: ['**.md']
   pull_request:
+    paths-ignore: ['**.md']
 
 permissions: {}
 

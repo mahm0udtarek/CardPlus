@@ -3,6 +3,8 @@ on:
   workflow_dispatch:
   push:
     branches: [cardplus/rebrand]
+    # A markdown-only change cannot change the APK or its manifest.
+    paths-ignore: ['**.md']
 jobs:
   play:
     runs-on: ubuntu-latest
