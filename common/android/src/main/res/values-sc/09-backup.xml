@@ -40,7 +40,7 @@
     <string name="backup_repair_deck_progress">Acontzende sa base de datos&#8230;</string>
     <string name="backup_invalid_file_error">S\'archìviu de còpia de seguresa ischertadu non fiat vàlidu</string>
     <string name="backup_restore_select_title">Ischerta sa còpia de seguresa de ripristinare</string>
-    <string name="backup_restore_no_backups">Peruna còpia de seguresa a disponimentu in custu dispositivu. Si nde tenes in s\'elaboradore de iscrivania tuo, còpia·las a manu in sa cartella de AnkiDroid tua.</string>
+    <string name="backup_restore_no_backups">Peruna còpia de seguresa a disponimentu in custu dispositivu. Si nde tenes in s\'elaboradore de iscrivania tuo, còpia·las a manu in sa cartella de CardPlus tua.</string>
     <string name="open_collection_failed_title">Colletzione no aberta</string>
     <string name="corrupt_db_message">Sa colletzione tua s\'est corrùmpida.\n\nToca in “optziones” pro ripristinare dae una còpia de seguresa o, si cussu non funtzionat, sighi custas istrutziones pro riparare sa base de datos in manera manuale:\n%1$s</string>
     <string name="access_collection_failed_message">B\'est istadu un\'errore in s\'atzessu a sa colletzione tua. Lu diat pòdere àere causadu una faddina chene importàntzia in su còdighe o diat pòdere tènnere carchi problema. \n\nProa a fàghere una verìfica de sa base de datos o a ripristinare dae una còpia de seguresa incarchende in su butone “optziones”. Si sighis a bìdere custu messàgiu, imbia·nos una sinnalatzione de errore:\n%1$s</string>

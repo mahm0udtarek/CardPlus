@@ -185,7 +185,7 @@
     <string name="pref_keep_screen_on" maxLength="41">𐌼𐌹𐌸 𐍃𐌺𐌰𐌹𐍂𐌼𐌰 𐍃𐌺𐌴𐌹𐌽𐌰𐌽𐌳𐌹𐌽 𐌸𐌰𐌹𐍂𐌷𐍅𐌹𐍃𐌰𐌽</string>
     <string name="pref_keep_screen_on_summ">𐍃𐌺𐌰𐌹𐍂𐌼𐌹𐍃 𐌿𐍄𐌰𐌼𐌴𐌻 𐌿𐌽𐌲𐌰𐍄𐌰𐌿𐌾𐌰𐌽</string>
     <string name="enable_api_title" maxLength="41">𐌰𐌽𐌺𐌴𐌹𐌳𐍂𐌰𐌿𐌳 𐌰𐍀𐌹 𐌲𐌰𐍅𐌰𐌿𐍂𐌺𐌾𐌰𐌽</string>
-    <string name="enable_api_summary">Let other apps connect to AnkiDroid and read / write data without your intervention</string>
+    <string name="enable_api_summary">Let other apps connect to CardPlus and read / write data without your intervention</string>
     <string name="custom_buttons" maxLength="41">App bar buttons</string>
     <string name="custom_buttons_summary">Customize which actions appear in the app bar</string>
     <string name="custom_buttons_setting_always_show">𐍃𐌹𐌽𐍄𐌴𐌹𐌽𐍉 𐌱𐌰𐌽𐌳𐍅𐌾𐌰𐌽</string>
@@ -318,7 +318,7 @@
     <string name="pref_cat_about_title" maxLength="41">𐌱𐌹</string>
     <string name="contributors_title">𐌷𐌹𐌻𐍀𐌰𐌽𐌳𐌰𐌽𐍃</string>
     <string name="about_contributors_description"><![CDATA[𐌸𐌰𐌹 𐍃𐌹𐌽𐌳 <a href=\"%1$s\">𐌷𐌹𐌻𐍀𐌰𐌽𐌳𐌰𐌽𐍃</a> 𐌲𐍉𐌳𐌰𐌹 𐍆𐌹𐌻𐌿 𐌿𐌽𐍃𐌰𐍂𐌰𐌹. 𐌾𐌰𐌷 𐌸𐌿 𐌼𐌰𐌲𐍄 𐌷𐌹𐌻𐍀𐌰𐌽 𐌰𐌽𐌺𐌴𐌹𐌳𐍂𐌰𐌿𐌳𐌹𐍃 𐍆𐌰𐌿𐍂𐌰𐌼𐌴𐌻𐌴𐌹𐌽𐌰𐌹, 𐍃𐌺𐌴𐌹𐍂𐌴𐌹𐌽𐌰𐌹, 𐌰𐌽𐌳𐍃𐍄𐌰𐌻𐌳𐌰𐌽 𐌾𐌰𐌷 <a href=\"%2$s\">𐌼𐌰𐌹𐍃</a>! ]]></string>
-    <string name="about_contributors_description_no_donate"><![CDATA[These are our awesome <a href=\"%1$s\">contributors</a>. You can help AnkiDroid too by programming, translating and <a href=\"%2$s\">more</a>!]]></string>
+    <string name="about_contributors_description_no_donate"><![CDATA[These are our awesome <a href=\"%1$s\">contributors</a>. You can help CardPlus too by programming, translating and <a href=\"%2$s\">more</a>!]]></string>
     <string name="license">𐌰𐌽𐌳𐌻𐌴𐍄</string>
     <string name="license_description"><![CDATA[𐌰𐌽𐌺𐌴𐌹𐌳𐍂𐌰𐌿𐌳 𐌿𐍃𐌼𐌴𐍂𐌹𐌸 𐌹𐍃𐍄 𐌿𐍆 <a href=\"%1$s\">GPL-3.0</a> 𐌾𐌰𐌷 <a href=\"%2$s\">AGPL-3.0</a> 𐌰𐌽𐌳𐌻𐌴𐍄𐌰𐌼, 𐌼𐌹𐌸 𐌺𐍉𐌳𐌰𐌿 𐌱𐍂𐌿𐌽𐌽𐌹𐌽𐍃 𐍅𐌹𐍃𐌰𐌽𐌳𐌹𐌽 <a href=\"%3$s\">𐌰𐍄 𐌲𐌹𐍄𐌷𐌰𐌱</a>]]></string>
     <string name="other_licenses"><![CDATA[𐌰𐌽𐌺𐌴𐌹𐌳𐍂𐌰𐌿𐌳 𐌾𐌰𐌷 𐌱𐍂𐌿𐌺𐌴𐌹𐌸 𐌱𐍉𐌺𐌰𐌷𐌿𐍃𐌴 𐌾𐌰𐌷 𐌻𐌴𐌹𐍄𐌹𐌻𐌰𐍄𐌰𐌹𐌺𐌽𐌴 𐌰𐌽𐌸𐌰𐍂𐌰𐌹𐌶𐌴, 𐍅𐌹𐍃𐌰𐌽𐌳𐍉𐌽𐌰 𐌿𐍆 
@@ -358,7 +358,7 @@
     <string name="bindings_already_bound">𐌳𐌿 ’%s’ 𐌾𐌿 𐌱𐌿𐌽𐌳𐌰𐌽 𐌹𐍃𐍄</string>
     <!-- Advanced -->
     <string name="pref_cat_experimental" maxLength="41" tools:ignore="UnusedResources">Experimental</string>
-    <string name="readtext_deprecation_warn">AnkiDroid has introduced a better TTS mechanism which is compatible with other Anki clients and includes more voices and improvements to language playback!\n\nPlease upgrade as soon as possible, as this setting will be removed soon</string>
+    <string name="readtext_deprecation_warn">CardPlus has introduced a better TTS mechanism which is compatible with other Anki clients and includes more voices and improvements to language playback!\n\nPlease upgrade as soon as possible, as this setting will be removed soon</string>
     <string name="readtext_reviewer_warn" tools:ignore="UnusedResources">Please upgrade to the new text to speech format</string>
     <string name="allow_templates_to_record_audio" maxLength="41">Allow templates to record audio</string>
     <string name="template_is_trying_to_record_audio">This template is trying to record audio</string>
@@ -371,9 +371,9 @@
          #################################### Backup options ###################################
          ####################################################################################### -->
     <string name="pref__backups_help__summary"><![CDATA[
-        AnkiDroid periodically backs up your collection.
+        CardPlus periodically backs up your collection.
         After backups are more than two days old,
-        AnkiDroid will start removing some of them to free up disk space.
+        CardPlus will start removing some of them to free up disk space.
         <br><br>
         Note that media files are not backed up.
         To be safe, please periodically synchronize your collection, or back up exports of it.
