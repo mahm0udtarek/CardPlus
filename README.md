@@ -13,7 +13,7 @@ endorsed by or sponsored by the AnkiDroid project, Anki or Ankitects Pty Ltd.
 - Package name: `com.mahmoudtarek.cardplus`. Debug builds install beside it as
   `com.mahmoudtarek.cardplus.debug`.
 
-## Only in CardPlus
+## New in CardPlus
 
 These are the parts of this app that AnkiDroid does not have. Everything else comes from AnkiDroid.
 
