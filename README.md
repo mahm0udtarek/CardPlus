@@ -1,120 +1,141 @@
-<p align="center">
-<img alt="" src="docs/graphics/logos/banner_readme.png"/>
-</p>
+<img src="AnkiDroid/src/main/res/mipmap-xxxhdpi/ic_launcher.png" width="72" align="right" alt="CardPlus">
 
-<a href="https://github.com/ankidroid/Anki-Android/releases"><img src="https://img.shields.io/github/v/release/ankidroid/Anki-Android" alt="release"/></a>
-<a href="https://github.com/ankidroid/Anki-Android/actions"><img src="https://img.shields.io/github/checks-status/ankidroid/Anki-Android/main?label=build" alt="build"/></a>
-<a href="https://opencollective.com/ankidroid"><img src="https://img.shields.io/opencollective/all/ankidroid" alt="Open Collective backers and sponsors"/></a>
-<a href="https://github.com/ankidroid/Anki-Android/issues"><img src="https://img.shields.io/github/commit-activity/m/ankidroid/Anki-Android" alt="commit-activity"/></a>
-<a href="https://github.com/ankidroid/Anki-Android/network/members"><img src="https://img.shields.io/github/forks/ankidroid/Anki-Android" alt="forks"/></a>
-<a href="https://github.com/ankidroid/Anki-Android/stargazers"><img src="https://img.shields.io/github/stars/ankidroid/Anki-Android" alt="stars"/></a>
-<a href="https://crowdin.com/project/ankidroid"><img src="https://badges.crowdin.net/ankidroid/localized.svg"></img></a>
-<a href="https://github.com/ankidroid/Anki-Android/graphs/contributors"><img src="https://img.shields.io/github/contributors/ankidroid/Anki-Android" alt="contributors"/></a>
-<a href="https://discord.gg/qjzcRTx"><img src="https://img.shields.io/discord/368267295601983490"></img></a>
-<a href="https://github.com/ankidroid/Anki-Android/blob/main/COPYING"><img src="https://img.shields.io/github/license/ankidroid/Anki-Android" alt="license"/></a>
+# CardPlus
 
-# AnkiDroid
-An official port of the open source [Anki](https://apps.ankiweb.net/index.html) spaced repetition flashcard system to Android. Memorize anything with AnkiDroid!
+CardPlus is a flashcard app for Android built on spaced repetition. You review cards at the
+intervals that make them stick, and the app works those intervals out from how you answer. Your
+decks, notes, media and review history stay on your device.
 
-<img src="docs/graphics/logos/ankidroid_logo.png" align="right" width="40%" height="100%"></img>
+It is an independent, unofficial fork of [AnkiDroid](https://github.com/ankidroid/Anki-Android),
+which is a port of [Anki](https://apps.ankiweb.net/) to Android. CardPlus is not affiliated with,
+endorsed by or sponsored by the AnkiDroid project, Anki or Ankitects Pty Ltd.
 
-### Features
+- Package name: `com.mahmoudtarek.cardplus`. Debug builds install beside it as
+  `com.mahmoudtarek.cardplus.debug`.
 
-<div style="display:flex;">
- 
-- Night mode
-- Whiteboard 
-- Progress widget
-- Detailed statistics
-- Syncing with AnkiWeb
-- Write answers (optional)
-- Text-to-speech integration
-- More than 10,000 premade decks
-- Spaced repetition (AI-optimized [FSRS algorithm](https://github.com/open-spaced-repetition))
-- Supported contents: text, images, sounds, MathJax
-- Add cards by intent from other applications like dictionaries
+## What the app does
 
-</div>
+CardPlus carries the AnkiDroid feature set: spaced repetition scheduling including FSRS, decks and
+subdecks, the note editor with text, images and audio, statistics, night mode, text-to-speech,
+AnkiWeb sync, `.apkg` import and export, and the AnkiDroid API that lets other apps add cards.
 
-Install
----------
-<div style="display:flex;">
+## What this fork adds
 
-<a href="https://play.google.com/store/apps/details?id=com.ichi2.anki&utm_source=global_co&utm_medium=prtnr&utm_content=Mar2515&utm_campaign=PartBadge&pcampaignid=MKT-Other-global-all-co-prtnr-py-PartBadge-Mar2515-1">
-    <img alt="Get it on Google Play" height="80"
-        src="docs/graphics/logos/google-badge.png" /></a>
+### AI card and quiz generator
 
-<a href="https://f-droid.org/repository/browse/?fdid=com.ichi2.anki">
-    <img alt="Get it on F-Droid" height="80"
-        src="docs/graphics/logos/f-droid-badge.png"></a>
+Choose a PDF, Markdown or text file and ask for cards or a quiz. CardPlus extracts the text and
+sends it to the provider you picked, with your own key:
 
-<a href="http://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/ankidroid/Anki-Android">
-    <img alt="Get it on Obtainium" height="80"
-        src="https://github.com/user-attachments/assets/713d71c5-3dec-4ec4-a3f2-8d28d025a9c6"/></a>
+- Google Gemini
+- any OpenAI-compatible service (the default address is `https://api.openai.com/v1`)
+- a local or self-hosted model server on your own network, such as Ollama or LM Studio
 
-</div>
+Cloud providers must use `https://`. Plain `http://` is accepted only for a server on your own
+network, and you confirm that host once. The key is encrypted with an Android Keystore key and kept
+out of app backups. Every generated item can be unchecked before you save, and "Report this output"
+opens a prefilled GitHub issue in your own browser so you can edit or cancel it. The app sends
+nothing by itself.
 
-Signing certificate fingerprint to [verify](https://developer.android.com/studio/command-line/apksigner#usage-verify) the APK:
+### Back up to a folder
+
+**More, then Back up to a folder** writes two things into a folder you pick with the system file
+picker:
+
+- the deck you choose, or the whole collection, as `<deck>-<timestamp>.apkg`
+- your quizzes and their progress as `cardplus-quizzes-<timestamp>.zip`, a zip holding a manifest
+  and the quiz and meta files
+
+The folder grant is persisted, so the choice survives a restart, and the screen shows where the last
+backup went. CardPlus uploads nothing. Restore reads a backup back in and never replaces a quiz you
+already have with different content: the incoming quiz is saved under a new id, both are kept, and
+the result line says how many arrived as new copies.
+
+### Security and reviewer layout
+
+- Card content links are checked against a URL policy before the reviewer opens them, and WebView
+  access is restricted.
+- Media picked for a note is validated before it is read, which blocks path traversal and access to
+  the app's private storage.
+- Debug information and logs are scrubbed before you copy them to the clipboard.
+- The reviewer answer area adapts to short screens, so a phone in landscape keeps the buttons and
+  the answer visible together.
+
+Google Drive backup is not part of this fork. It is not built.
+
+## Build and run
+
+What you need:
+
+- JDK 21
+- the Android SDK with platform 37 (`compileSdk 37`, `minSdk 24`, `targetSdk 36`); Android Studio
+  installs it for you
+- nothing else for Gradle: the wrapper in the repo pins 9.8.0
+
+```sh
+git clone https://github.com/mahm0udtarek/CardPlus.git
+cd CardPlus
+./gradlew :AnkiDroid:assembleFullDebug
 ```
-SHA-256: 2071534f0f4b5e54ae952dd275d70da6e3459ee69909d2ab1b4843c4c5b21a45 
-SHA-1: f24e06a3657b190a12671100402df32d7b9b3d36
+
+The APK is written to `AnkiDroid/build/outputs/apk/full/debug/`: one file per ABI plus a universal
+APK. For an arm64 device that is `AnkiDroid-full-arm64-v8a-debug.apk`. Install it on a connected
+device with:
+
+```sh
+adb install -r AnkiDroid/build/outputs/apk/full/debug/AnkiDroid-full-arm64-v8a-debug.apk
 ```
 
-Wiki
-----
-View [Wiki](https://github.com/ankidroid/Anki-Android/wiki)
+The other commands the workflows use:
 
-Help
-----
-Check the [user manual](https://docs.ankidroid.org/) and the wiki for usage instructions. See the [help page](https://docs.ankidroid.org/help.html) 
-for how to submit a bug report or contact a project member, etc.
+```sh
+./gradlew :AnkiDroid:assemblePlayDebug   # Play flavor
+./gradlew testFullDebugUnitTest          # unit tests
+./gradlew ktlintCheck                    # code style
+```
 
-Contribute
-----------
-You can contribute to AnkiDroid by beta testing, translating, or submitting code. 
-See the [contribution wiki page](https://github.com/ankidroid/Anki-Android/wiki/Contributing) for more info.
+`.github/workflows/build.yml` builds the debug APK on every push to `main` and on manual dispatch,
+and uploads it as the `CardPlus-arm64` artifact. `.github/workflows/cardplus-play-build.yml` builds
+the Play flavor and checks the merged manifest for the package id, the content provider authorities
+and the permission list.
 
-Join Us On
-----------
+## Privacy
 
-<a href="https://discord.gg/qjzcRTx"><img src="docs/graphics/logos/discord_logo_color.svg" height="46px"/></a>
-<a href="https://www.reddit.com/r/Anki"><img src="docs/graphics/logos/reddit_logo_color.png" height="50px"/></a>
-<a href="https://www.facebook.com/AnkiDroid/"><img src="docs/graphics/logos/facebook_logo_color.png" height="50px"/></a>
-<a href="https://x.com/ankidroid"><img src="docs/graphics/logos/twitter_logo.png" height="50px"/></a>
-<a href="https://forums.ankiweb.net/"><img src="/docs/graphics/logos/anki_forums_logo.png" height="50px"/></a>
+CardPlus has no accounts of its own, no developer-run server, no analytics and no crash reporting.
+What leaves the device is what you send yourself: your AnkiWeb account, and the AI provider you
+choose. The policy is at https://mahm0udtarek.github.io/CardPlus/privacy and in
+[`docs/privacy.md`](docs/privacy.md).
+
+## License
+
+CardPlus is free software under the GNU General Public License v3.0, the licence AnkiDroid uses. The
+full text is in [`COPYING`](COPYING), and each source file carries its own license header.
+
+- [GPL-3.0](COPYING) for the app
+- [AGPL-3.0](https://github.com/ankitects/anki/blob/main/LICENSE) for the parts of the back end
+  inherited from Anki
+- [LGPL-3.0](https://github.com/ankidroid/Anki-Android/blob/main/api/COPYING.LESSER) for the
+  AnkiDroid API library in `api/`
+
+If you distribute a modified CardPlus, the GPL asks you to publish your version under the same
+license.
 
 ## Credits
-<!--- Do not rename this section. AnkiDroid contains a deep link to the section
-header - see https://github.com/ankidroid/Anki-Android/pull/11803 --->
 
-### Code Contributors
+CardPlus exists because of the [AnkiDroid](https://github.com/ankidroid/Anki-Android) project and
+its contributors, and because of Anki and the AnkiWeb sync service from
+[Ankitects Pty Ltd](https://apps.ankiweb.net/). The translations that ship with CardPlus were made
+by the AnkiDroid community through the
+[AnkiDroid Crowdin project](https://crowdin.com/project/ankidroid); this fork does not run a
+translation project of its own, so translation fixes belong upstream.
 
-Thanks to these awesome code contributors who keep this project going
+## Trademarks
 
-<a href="https://github.com/ankidroid/Anki-Android/graphs/contributors"><img src="https://opencollective.com/ankidroid/contributors.svg?width=890&button=false" /></a>
+"Anki", "AnkiDroid" and the Anki logo are trademarks of their respective owners, and are used here
+only to say what this app is compatible with. CardPlus is not affiliated with, endorsed by or
+sponsored by AnkiDroid, Anki or Ankitects Pty Ltd.
 
-### [Sponsors](https://opencollective.com/ankidroid#sponsor)
-<a href="https://opencollective.com/ankidroid#sponsor" target="_blank">
-  <img alt="AnkiDroid Sponsors" src="https://opencollective.com/Ankidroid/sponsors.svg?width=890" />
-</a>
+## Issues
 
-### [Backers](https://opencollective.com/ankidroid#backer)
-
-A big thank you to each of our backers 🙏
-<a href="https://opencollective.com/Ankidroid#backers" target="_blank"><img width=110 src="https://opencollective.com/Ankidroid/backers/badge.svg?"></a>
-
-<p>Your generous donations mean the world to us, and we can't express our gratitude enough. Your support fuels our mission and helps us make a real difference</p>
-
-<a href="https://opencollective.com/Ankidroid/donate" target="_blank">
-  <img alt="Donate to AnkiDroid" src="https://opencollective.com/Ankidroid/donate/button@2x.png?color=blue" width=200 />
-</a>
-
-### [Translators](https://crowdin.com/project/ankidroid/activity-stream)
-
-Thanks to our 1400 translators, for allowing us to be available, partially or totally, in 99 languages as of July 2022.
-
-License
--------
-* [GPL-3.0 License](https://github.com/ankidroid/Anki-Android/blob/main/COPYING)
-* [AGPL-3.0 License](https://github.com/ankitects/anki/blob/main/LICENSE) for some part of the back-end
-* [LGPL-3.0 License](https://github.com/ankidroid/Anki-Android/blob/main/api/COPYING.LESSER) for the AnkiDroid API
+Bugs and feature requests go to https://github.com/mahm0udtarek/CardPlus/issues. The
+[AnkiDroid user manual](https://docs.ankidroid.org/) describes most of the day to day use of the app
+and applies here except where this README says otherwise.
