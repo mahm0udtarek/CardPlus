@@ -1,41 +1,46 @@
-name: 🐞 Bug
+name: Bug
 description: File a bug
 type: "Bug"
-labels:  ["Needs Triage"]
+labels: ["Needs Triage"]
 
 body:
-
   - type: checkboxes
     id: contact
     attributes:
       label: Checked for duplicates?
-      description: Quickly search our [issues](https://github.com/ankidroid/Anki-Android/issues?q=is%3Aissue) to see if a similar issue exists
+      description: Search the [existing issues](https://github.com/mahm0udtarek/CardPlus/issues?q=is%3Aissue) first, so the same bug is not reported twice.
       options:
         - label: This issue is not a duplicate
           required: true
 
-  - type: checkboxes
-    id: desktop-check
+  - type: input
+    id: version
     attributes:
-      label: Does it also happen in the desktop version?
-      description: If so, please report it in [Anki Forums](https://forums.ankiweb.net) instead
-      options:
-        - label: This bug does not occur in the latest version of Anki Desktop
-          required: false
-
-  - type: textarea
-    id: steps
-    attributes:
-      label: What are the steps to reproduce this bug?
-      description: Briefly explain what you did which caused this bug to occur
+      label: App version and build
+      description: The version and build number shown in Settings, About.
+      placeholder: version (build)
     validations:
       required: true
 
   - type: textarea
-    id: expected-behaviour
+    id: steps
     attributes:
-      label: Expected behaviour
-      description: Briefly describe what happened, and what should have happened
+      label: Steps to reproduce
+      description: What you did, in order, that led to the bug.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: What you expected
+    validations:
+      required: true
+
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
     validations:
       required: true
 
@@ -43,8 +48,7 @@ body:
     id: debug-info
     attributes:
       label: Debug info
-      description: Settings - About (bottom of the list) - Copy debug info
-      placeholder: AnkiDroid Debug Info (Starts with "AnkiDroid Version")
+      description: Settings, then About at the bottom of the list, then Copy debug info. It is scrubbed of file paths and identifying details before it is copied, so it is safe to paste.
       render: text
     validations:
       required: true
@@ -52,16 +56,5 @@ body:
   - type: textarea
     id: extra_info
     attributes:
-      label: (Optional) Anything else you want to share?
-      placeholder: List any extra information
-
-  - type: checkboxes
-    id: research
-    attributes:
-      label: Research
-      description: Confirm the points below
-      options:
-        - label: I have checked the [manual](https://docs.ankidroid.org/) and the [FAQ](https://github.com/ankidroid/Anki-Android/wiki/FAQ) and could not find a solution to my issue
-          required: true
-        - label: (Optional) I have confirmed the issue is not resolved in the latest alpha release ([instructions](https://docs.ankidroid.org/manual.html#betaTesting))
-          required: false
+      label: (Optional) Anything else?
+      placeholder: Anything else that would help.
