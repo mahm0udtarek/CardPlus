@@ -1,8 +1,8 @@
 version = 1
 
-# make FileCopyrightText optional on all .kt files
-# see docs/contributing/copyright-headers.md
+# Copyright text for the Kotlin sources, which mostly come from AnkiDroid.
+# See docs/contributing/copyright-headers.md
 [[annotations]]
 path = "**.kt"
 precedence = "aggregate"
-SPDX-FileCopyrightText = "Contributors to the AnkiDroid project"
+SPDX-FileCopyrightText = "Contributors to the AnkiDroid project and the CardPlus project"
