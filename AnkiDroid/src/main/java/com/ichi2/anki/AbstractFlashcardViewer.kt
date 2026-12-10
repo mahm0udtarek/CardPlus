@@ -119,6 +119,8 @@ import com.ichi2.anki.dialogs.TtsPlaybackErrorDialog
 import com.ichi2.anki.dialogs.TtsVoicesDialogFragment
 import com.ichi2.anki.dialogs.tags.TagsDialogFactory
 import com.ichi2.anki.dialogs.tags.TagsDialogListener
+import com.ichi2.anki.english.ReviewerWordLookup
+import com.ichi2.anki.english.WordLookupBottomSheet
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.libanki.CardId
 import com.ichi2.anki.libanki.Collection
@@ -1479,6 +1481,10 @@ abstract class AbstractFlashcardViewer :
             webView = createWebView()
             cardFrame!!.addView(webView)
             gestureDetectorImpl.onWebViewCreated(webView!!)
+            // CardPlus: long press a word and the selection menu offers to look it up. This path
+            // cannot collide with the reveal tap or with the swipe gestures.
+            webView!!.customSelectionActionModeCallback =
+                ReviewerWordLookup.selectionCallback(webView!!) { tappedWord -> showWordLookup(tappedWord) }
         }
         if (webView!!.visibility != View.VISIBLE) {
             webView!!.visibility = View.VISIBLE
@@ -2344,6 +2350,9 @@ abstract class AbstractFlashcardViewer :
                     return true
                 }
             }
+            if (displayAnswer && !isSelecting && !answerFieldIsFocused()) {
+                lookupWordAt(e.x, e.y)
+            }
             executeTouchCommand(e)
             return false
         }
@@ -2379,6 +2388,36 @@ abstract class AbstractFlashcardViewer :
     }
 
     protected open fun onSingleTap(): Boolean = false
+
+    /**
+     * CardPlus: a tap on the answer side asks the page which word is under the finger and opens
+     * the lookup sheet when there is one. A tap on a link, an image or empty space changes
+     * nothing, so links and gestures behave exactly as they did. The question side is left alone:
+     * a tap there reveals the answer. With the swipe-gesture preference on, a tap is already bound
+     * to an answer button, so lookup stays on long press there.
+     */
+    private fun lookupWordAt(
+        x: Float,
+        y: Float,
+    ) {
+        val web = webView ?: return
+        if (gesturesEnabled) return
+        val hit =
+            try {
+                web.hitTestResult.type
+            } catch (ex: Exception) {
+                null
+            }
+        if (hit == HitTestResult.SRC_ANCHOR_TYPE || hit == HitTestResult.SRC_IMAGE_ANCHOR_TYPE) return
+        web.evaluateJavascript(ReviewerWordLookup.script(x, y)) { result ->
+            ReviewerWordLookup.parse(result)?.let { showWordLookup(it) }
+        }
+    }
+
+    protected fun showWordLookup(word: String) {
+        if (isFinishing || supportFragmentManager.isStateSaved) return
+        WordLookupBottomSheet.newInstance(word).show(supportFragmentManager, "cardplus-word-lookup")
+    }
 
     protected open fun onFling() {}
 
