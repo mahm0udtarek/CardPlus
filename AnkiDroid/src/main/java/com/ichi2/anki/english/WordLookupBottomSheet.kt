@@ -19,6 +19,8 @@ import android.widget.TextView
 import androidx.lifecycle.lifecycleScope
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.R
 import com.ichi2.anki.aigen.AiUi
 import com.ichi2.anki.common.utils.android.showThemedToast
@@ -204,7 +206,7 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
                 } catch (e: Exception) {
                     emptyList()
                 }
-            val options = (listOf(lastDeck()) + names).distinct().ifEmpty { listOf(EnglishNoteWriter.DEFAULT_DECK) }
+            val options: List<String> = (listOf(lastDeck()) + names).distinct().ifEmpty { listOf(EnglishNoteWriter.DEFAULT_DECK) }
             MaterialAlertDialogBuilder(requireContext())
                 .setTitle(getString(R.string.ankiplus_english_pick_deck))
                 .setItems(options.toTypedArray()) { _, which ->

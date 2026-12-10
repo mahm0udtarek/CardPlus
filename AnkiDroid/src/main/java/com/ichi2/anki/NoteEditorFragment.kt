@@ -2124,7 +2124,7 @@ class NoteEditorFragment :
         val notetype = currentlySelectedNotetype ?: return
         val target =
             notetype.fields.indexOfFirst { it.name.equals(basicBackField, ignoreCase = true) }.takeIf { it >= 0 }
-                ?: notetype.fields.lastIndex
+                ?: (notetype.fields.size - 1)
         val word =
             editFields
                 ?.firstOrNull()
