@@ -198,10 +198,10 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
         entry: WordEntry,
     ) {
         lifecycleScope.launch {
-            val names =
+            val names: List<String> =
                 try {
-                    withCol { col ->
-                        col.decks.allNamesAndIds(skipEmptyDefault = true, includeFiltered = false).map { it.name }
+                    withCol {
+                        decks.allNamesAndIds(skipEmptyDefault = true, includeFiltered = false).map { it.name }
                     }
                 } catch (e: Exception) {
                     emptyList()
@@ -223,7 +223,7 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
         lifecycleScope.launch {
             val saved =
                 try {
-                    withCol { col -> EnglishNoteWriter.save(col, entry, deckName) }
+                    withCol { EnglishNoteWriter.save(this, entry, deckName) }
                 } catch (e: Exception) {
                     null
                 }
