@@ -1483,9 +1483,7 @@ abstract class AbstractFlashcardViewer :
             gestureDetectorImpl.onWebViewCreated(webView!!)
             // CardPlus: long press a word and the selection menu offers to look it up. This path
             // cannot collide with the reveal tap or with the swipe gestures.
-            webView!!.setCustomSelectionActionModeCallback(
-                ReviewerWordLookup.selectionCallback(webView!!) { tappedWord -> showWordLookup(tappedWord) },
-            )
+            ReviewerWordLookup.attachSelectionMenu(webView!!) { tappedWord -> showWordLookup(tappedWord) }
         }
         if (webView!!.visibility != View.VISIBLE) {
             webView!!.visibility = View.VISIBLE

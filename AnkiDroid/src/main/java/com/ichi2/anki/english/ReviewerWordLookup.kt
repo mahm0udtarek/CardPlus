@@ -10,6 +10,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.view.View
 import android.webkit.WebView
+import timber.log.Timber
 
 object ReviewerWordLookup {
     /** Longest string that is still a word: guards against a selection of a whole paragraph. */
@@ -54,6 +55,25 @@ object ReviewerWordLookup {
         if (word.isEmpty() || word.length > MAX_WORD_LENGTH) return null
         if (word.none { it.isLetter() }) return null
         return word
+    }
+
+    /**
+     * Installs [selectionCallback] on [webView]. The setter is called reflectively because the
+     * Kotlin compiler on this SDK does not expose WebView.setCustomSelectionActionModeCallback as
+     * a callable member, and a missing selection menu is a lost feature, not a broken reviewer.
+     */
+    fun attachSelectionMenu(
+        webView: WebView,
+        onWord: (String) -> Unit,
+    ) {
+        try {
+            WebView::class
+                .java
+                .getMethod("setCustomSelectionActionModeCallback", ActionMode.Callback::class.java)
+                .invoke(webView, selectionCallback(webView, onWord))
+        } catch (e: Exception) {
+            Timber.w(e, "could not add the Look up item to the selection menu")
+        }
     }
 
     /**

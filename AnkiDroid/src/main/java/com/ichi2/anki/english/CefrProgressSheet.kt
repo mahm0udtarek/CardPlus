@@ -56,7 +56,7 @@ class CefrProgressSheet : BottomSheetDialogFragment() {
         lifecycleScope.launch {
             val progress =
                 try {
-                    withCol { CefrProgressQuery.load(it) }
+                    withCol { CefrProgressQuery.load(this) }
                 } catch (e: Exception) {
                     CefrProgress.empty()
                 }
