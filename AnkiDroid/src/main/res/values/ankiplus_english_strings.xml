@@ -28,4 +28,9 @@
     <string name="ankiplus_cefr_empty">No CEFR tags yet. Save a CardPlus English note with a level and it shows up here.</string>
     <string name="ankiplus_cefr_practice">Practice %1$s Quiz</string>
     <string name="ankiplus_cefr_review">Review %1$s Cards</string>
+    <!-- CardPlus: the lookup sheet footer and the Basic-note menu entry -->
+    <string name="ankiplus_english_add_to_deck">+ Add to English Deck</string>
+    <string name="ankiplus_english_saved_to">Saved to %1$s</string>
+    <string name="ankiplus_english_pick_deck">Choose a deck</string>
+    <string name="ankiplus_english_default_deck">English Vocabulary</string>
 </resources>

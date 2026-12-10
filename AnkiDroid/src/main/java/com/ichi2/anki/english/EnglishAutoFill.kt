@@ -50,4 +50,20 @@ object EnglishAutoFill {
 
     /** The fills that would replace something the user typed. */
     fun replacing(fills: List<FieldFill>): List<FieldFill> = fills.filter { it.replaces.isNotEmpty() }
+
+    /**
+     * The answer side of a Basic note: the word with its IPA and part of speech, the definition,
+     * then one example. Empty when the lookup found nothing worth showing.
+     */
+    fun basicBack(entry: WordEntry): String {
+        val head = StringBuilder()
+        head.append("<b>").append(entry.word).append("</b>")
+        if (entry.ipa.isNotEmpty()) head.append(" ").append(entry.ipa)
+        if (entry.partOfSpeech.isNotEmpty()) head.append(" (").append(entry.partOfSpeech).append(")")
+        val parts = ArrayList<String>()
+        parts.add(head.toString())
+        if (entry.definition.isNotEmpty()) parts.add(entry.definition)
+        entry.examples.firstOrNull()?.let { parts.add("<i>$it</i>") }
+        return parts.joinToString("<br>")
+    }
 }

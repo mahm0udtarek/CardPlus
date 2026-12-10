@@ -24,6 +24,11 @@
         android:enabled="false"
         android:title="@string/note_editor_copy_note"/>
     <item
+        android:id="@+id/action_english_autofill"
+        android:title="@string/ankiplus_english_autofill"
+        android:visible="false"
+        ankidroid:showAsAction="ifRoom"/>
+    <item
         android:id="@+id/action_font_size"
         android:title="@string/menu_font_size"
         ankidroid:showAsAction="never"/>

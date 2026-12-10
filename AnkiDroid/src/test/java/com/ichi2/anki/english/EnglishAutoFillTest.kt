@@ -70,6 +70,16 @@ class EnglishAutoFillTest {
     }
 
     @Test
+    fun `formats a basic note answer`() {
+        assertEquals(
+            "<b>bank</b> /bæŋk/ (noun)<br>A financial institution.<br><i>I put the money in the bank.</i>",
+            EnglishAutoFill.basicBack(entry),
+        )
+        val bare = WordEntry(word = "run")
+        assertEquals("<b>run</b>", EnglishAutoFill.basicBack(bare), "nothing to add means nothing added")
+    }
+
+    @Test
     fun `a note type with fewer fields than the entry does not crash`() {
         val fills = EnglishAutoFill.plan(entry, listOf("Word", "Definition"), values())
 

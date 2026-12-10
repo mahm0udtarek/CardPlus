@@ -1524,6 +1524,7 @@ class NoteEditorFragment :
      */
     override fun onPrepareMenu(menu: Menu) {
         menu.findItem(R.id.action_preview).isVisible = allowPreviewAction()
+        menu.findItem(R.id.action_english_autofill).isVisible = canAutoFillBasic()
         if (addNote) {
             menu.findItem(R.id.action_copy_note).isVisible = false
             menu.findItem(R.id.action_save).isVisible = allowSaveAction()
@@ -1615,6 +1616,10 @@ class NoteEditorFragment :
             R.id.action_add_note_from_note_editor -> {
                 Timber.i("NoteEditor:: Add Note button pressed")
                 addNewNote()
+                return true
+            }
+            R.id.action_english_autofill -> {
+                runEnglishBasicAutoFill()
                 return true
             }
             R.id.action_copy_note -> {
@@ -2021,6 +2026,8 @@ class NoteEditorFragment :
 
     private var englishLookup: EnglishDictionaryRepository? = null
 
+    private val basicBackField = "Back"
+
     private fun englishRepository(): EnglishDictionaryRepository =
         englishLookup ?: EnglishDictionaryRepository(requireContext()).also { englishLookup = it }
 
@@ -2102,6 +2109,60 @@ class NoteEditorFragment :
                 replacing.forEach { writeEnglishField(it) }
             }.setNegativeButton(CommonString.dialog_cancel, null)
             .show()
+    }
+
+    /** A Basic style note: anything that is not the CardPlus English type and has an answer field. */
+    private fun canAutoFillBasic(): Boolean {
+        val notetype = currentlySelectedNotetype ?: return false
+        if (notetype.name.equals(EnglishNoteType.NAME, ignoreCase = true)) return false
+        return notetype.fields.size >= 2 && editFields?.size == notetype.fields.size
+    }
+
+    /** Fills the answer field of a Basic note from the dictionary entry. */
+    private fun runEnglishBasicAutoFill() {
+        if (!canAutoFillBasic()) return
+        val notetype = currentlySelectedNotetype ?: return
+        val target =
+            notetype.fields.indexOfFirst { it.name.equals(basicBackField, ignoreCase = true) }.takeIf { it >= 0 }
+                ?: notetype.fields.lastIndex
+        val word =
+            editFields
+                ?.firstOrNull()
+                ?.text
+                ?.toString()
+                .orEmpty()
+        if (EnglishDictionaryRepository.clean(word).isEmpty()) {
+            showThemedToast(requireContext(), getString(R.string.ankiplus_english_autofill_empty), true)
+            return
+        }
+        lifecycleScope.launch {
+            val result = englishRepository().lookup(word)
+            if (result !is LookupResult.Found) {
+                showThemedToast(requireContext(), getString(R.string.ankiplus_english_autofill_missing, word), true)
+                return@launch
+            }
+            val back = EnglishAutoFill.basicBack(result.entry)
+            if (back.isEmpty()) return@launch
+            val existing =
+                editFields
+                    ?.getOrNull(target)
+                    ?.text
+                    ?.toString()
+                    .orEmpty()
+                    .trim()
+            if (existing.isEmpty()) {
+                editFields?.getOrNull(target)?.setText(back)
+                showThemedToast(requireContext(), getString(R.string.ankiplus_english_autofill_filled, 1), false)
+                return@launch
+            }
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(getString(R.string.ankiplus_english_autofill_replace_title))
+                .setMessage(getString(R.string.ankiplus_english_autofill_replace_message, notetype.fields[target].name))
+                .setPositiveButton(getString(R.string.ankiplus_english_autofill_replace)) { _, _ ->
+                    editFields?.getOrNull(target)?.setText(back)
+                }.setNegativeButton(CommonString.dialog_cancel, null)
+                .show()
+        }
     }
 
     private fun writeEnglishField(fill: FieldFill) {

@@ -5,6 +5,7 @@
 // US or UK voice, and an optional AI translation when the user configured a provider.
 package com.ichi2.anki.english
 
+import android.content.Context
 import android.graphics.Typeface
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
@@ -20,6 +21,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialogFragment
 import com.google.android.material.button.MaterialButton
 import com.ichi2.anki.R
 import com.ichi2.anki.aigen.AiUi
+import com.ichi2.anki.common.utils.android.showThemedToast
 import kotlinx.coroutines.launch
 import java.util.Locale
 
@@ -28,6 +30,7 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
     private var usButton: MaterialButton? = null
     private var ukButton: MaterialButton? = null
     private var entry: WordEntry? = null
+    private var savedTo: String? = null
     private var word: String = ""
     private var tts: TextToSpeech? = null
     private var ttsReady = false
@@ -151,6 +154,98 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
                 },
             )
         }
+        addFooter(context, body, current)
+    }
+
+    /** The one action the sheet exists for: keep the word as a CardPlus English note. */
+    private fun addFooter(
+        context: Context,
+        body: LinearLayout,
+        entry: WordEntry,
+    ) {
+        val saved = savedTo
+        val footer =
+            button(
+                context,
+                if (saved ==
+                    null
+                ) {
+                    getString(R.string.ankiplus_english_add_to_deck)
+                } else {
+                    getString(R.string.ankiplus_english_saved_to, saved)
+                },
+            ) {
+                pickDeck(body, entry)
+            }
+        footer.isEnabled = saved == null
+        footer.textSize = 14f
+        footer.minHeight = AiUi.dp(context, 46)
+        footer.backgroundTintList =
+            android.content.res.ColorStateList
+                .valueOf(AiUi.accent(context))
+        footer.setTextColor(0xFF04141A.toInt())
+        footer.layoutParams =
+            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply {
+                topMargin = AiUi.dp(context, 18)
+            }
+        body.addView(footer)
+    }
+
+    private fun pickDeck(
+        body: LinearLayout,
+        entry: WordEntry,
+    ) {
+        lifecycleScope.launch {
+            val names =
+                try {
+                    withCol { col ->
+                        col.decks.allNamesAndIds(skipEmptyDefault = true, includeFiltered = false).map { it.name }
+                    }
+                } catch (e: Exception) {
+                    emptyList()
+                }
+            val options = (listOf(lastDeck()) + names).distinct().ifEmpty { listOf(EnglishNoteWriter.DEFAULT_DECK) }
+            MaterialAlertDialogBuilder(requireContext())
+                .setTitle(getString(R.string.ankiplus_english_pick_deck))
+                .setItems(options.toTypedArray()) { _, which ->
+                    saveTo(options[which], body, entry)
+                }.show()
+        }
+    }
+
+    private fun saveTo(
+        deckName: String,
+        body: LinearLayout,
+        entry: WordEntry,
+    ) {
+        lifecycleScope.launch {
+            val saved =
+                try {
+                    withCol { col -> EnglishNoteWriter.save(col, entry, deckName) }
+                } catch (e: Exception) {
+                    null
+                }
+            if (saved == null) {
+                showThemedToast(requireContext(), getString(R.string.ankiplus_english_autofill_missing, entry.word), true)
+                return@launch
+            }
+            setLastDeck(saved)
+            savedTo = saved
+            render(body)
+        }
+    }
+
+    /** The deck the last save went to, so the next word does not ask again. */
+    private fun lastDeck(): String =
+        requireContext()
+            .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(PREF_LAST_DECK, null)
+            ?: EnglishNoteWriter.DEFAULT_DECK
+
+    private fun setLastDeck(name: String) {
+        requireContext()
+            .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .edit { putString(PREF_LAST_DECK, name) }
     }
 
     private fun translateWithAi(body: LinearLayout) {
@@ -163,7 +258,7 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
     }
 
     private fun chip(
-        context: android.content.Context,
+        context: Context,
         text: String,
     ): TextView =
         AiUi.label(context, text, 12f, AiUi.accent(context), true).apply {
@@ -173,7 +268,7 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
         }
 
     private fun speakButton(
-        context: android.content.Context,
+        context: Context,
         text: String,
         locale: Locale,
     ): MaterialButton =
@@ -185,7 +280,7 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
         }
 
     private fun button(
-        context: android.content.Context,
+        context: Context,
         text: String,
         onClick: () -> Unit,
     ): MaterialButton =
@@ -248,6 +343,8 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
         private const val ARG_WORD = "word"
         private const val UTTERANCE = "cardplus-english-word"
         private const val HAIRLINE = 0x14FFFFFF
+        private const val PREFS = "cardplus_english"
+        private const val PREF_LAST_DECK = "last_deck"
         private const val TRANSPARENT = 0x00000000
 
         fun newInstance(word: String): WordLookupBottomSheet =
