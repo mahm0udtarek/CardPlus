@@ -40,7 +40,7 @@ class EnglishAutoFillTest {
         assertEquals("A financial institution.", fills.first { it.field == "Definition" }.value)
         assertEquals("I put the money in the bank.\nWe sat on the bank.", fills.first { it.field == "Examples" }.value)
         assertEquals("بنك", fills.first { it.field == "Translation" }.value)
-        assertEquals(6, fills.first { it.field == "CEFR" }.index, "indices follow the note type")
+        assertEquals(7, fills.first { it.field == "CEFR" }.index, "indices follow the note type")
     }
 
     @Test
