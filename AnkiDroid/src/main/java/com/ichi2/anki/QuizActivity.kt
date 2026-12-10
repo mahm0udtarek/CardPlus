@@ -15,7 +15,9 @@ import android.text.Html
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.PopupMenu
@@ -38,6 +40,8 @@ import com.google.android.material.color.MaterialColors
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.common.utils.android.showThemedToast
+import com.ichi2.anki.english.WordLookupBottomSheet
+import com.ichi2.anki.english.WordUnderTap
 import com.ichi2.utils.openInputStreamSafe
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -395,6 +399,7 @@ class QuizActivity : AppCompatActivity() {
             insets
         }
         setContentView(frame)
+        enableWordLookup(questionView, explanationView)
         if (session.restored) {
             // A session was running when this activity was last destroyed: put it back as it was.
             restoreSession()
@@ -409,6 +414,38 @@ class QuizActivity : AppCompatActivity() {
         } else {
             chooseDeck()
         }
+    }
+
+    /**
+     * CardPlus: tap a word in the question or the explanation and the lookup sheet opens. The
+     * listener returns false so scrolling, links and the existing click handlers keep working.
+     */
+    private fun enableWordLookup(vararg views: TextView) {
+        val slop = ViewConfiguration.get(this).scaledTouchSlop
+        for (view in views) {
+            var downX = 0f
+            var downY = 0f
+            view.setOnTouchListener { v, event ->
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        downX = event.x
+                        downY = event.y
+                    }
+                    MotionEvent.ACTION_UP -> {
+                        val moved = kotlin.math.abs(event.x - downX) > slop || kotlin.math.abs(event.y - downY) > slop
+                        if (!moved && v is TextView) {
+                            WordUnderTap.wordAt(v, event.x, event.y)?.let { tapped -> showWordLookup(tapped) }
+                        }
+                    }
+                }
+                false
+            }
+        }
+    }
+
+    private fun showWordLookup(word: String) {
+        if (isFinishing || supportFragmentManager.isStateSaved) return
+        WordLookupBottomSheet.newInstance(word).show(supportFragmentManager, "cardplus-word-lookup")
     }
 
     private fun chooseDeck() {
