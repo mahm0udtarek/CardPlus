@@ -8,6 +8,7 @@ package com.ichi2.anki.english
 
 import android.content.Context
 import android.util.LruCache
+import androidx.core.content.edit
 import com.ichi2.anki.aigen.AiClient
 import com.ichi2.anki.aigen.AiException
 import com.ichi2.anki.aigen.AiSettings
@@ -244,15 +245,13 @@ class EnglishDictionaryRepository(
     fun nativeLanguage(): String =
         appContext
             .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .getString(KEY_LANGUAGE, null)
+            .getString(PREF_LANGUAGE, null)
             ?: DEFAULT_LANGUAGE
 
     fun setNativeLanguage(language: String) {
         appContext
             .getSharedPreferences(PREFS, Context.MODE_PRIVATE)
-            .edit()
-            .putString(KEY_LANGUAGE, language)
-            .apply()
+            .edit { putString(PREF_LANGUAGE, language) }
         cache.evictAll()
     }
 
@@ -267,7 +266,7 @@ class EnglishDictionaryRepository(
         private const val MAX_EXAMPLES = 2
         private const val MAX_SYNONYMS = 6
         private const val PREFS = "cardplus_english"
-        private const val KEY_LANGUAGE = "native_language"
+        private const val PREF_LANGUAGE = "native_language"
         const val DEFAULT_LANGUAGE = "Arabic"
 
         private const val SYSTEM =

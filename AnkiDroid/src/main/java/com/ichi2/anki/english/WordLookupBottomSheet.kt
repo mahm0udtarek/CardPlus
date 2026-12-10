@@ -36,7 +36,7 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        word = savedInstanceState?.getString(ARG_WORD) ?: arguments?.getString(ARG_WORD).orEmpty()
+        word = savedInstanceState?.getString(STATE_WORD) ?: arguments?.getString(STATE_WORD).orEmpty()
     }
 
     override fun onCreateView(
@@ -245,14 +245,14 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
     }
 
     companion object {
-        private const val ARG_WORD = "word"
+        private const val STATE_WORD = "word"
         private const val UTTERANCE = "cardplus-english-word"
         private const val HAIRLINE = 0x14FFFFFF
         private const val TRANSPARENT = 0x00000000
 
         fun newInstance(word: String): WordLookupBottomSheet =
             WordLookupBottomSheet().apply {
-                arguments = Bundle().apply { putString(ARG_WORD, word) }
+                arguments = Bundle().apply { putString(STATE_WORD, word) }
             }
     }
 }

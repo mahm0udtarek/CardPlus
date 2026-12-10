@@ -17,7 +17,7 @@ class CefrProgressTest : JvmTest() {
         val note = col.newNote(notetype)
         note.setField(EnglishNoteType.fieldIndex(notetype, EnglishNoteType.WORD), word)
         note.setField(EnglishNoteType.fieldIndex(notetype, EnglishNoteType.CEFR), cefr)
-        CefrTags.tagFor(cefr)?.let { note.setTagsFromStr(it) }
+        CefrTags.tagFor(cefr)?.let { note.setTagsFromStr(col, it) }
         col.addNote(note)
         return note
     }
