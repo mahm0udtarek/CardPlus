@@ -407,8 +407,11 @@ class QuizActivity : AppCompatActivity() {
         }
         val uri = intent?.data
         val deckName = intent?.getStringExtra(EXTRA_DECK_NAME)
+        val search = intent?.getStringExtra(EXTRA_SEARCH)
         if (uri != null) {
             importFrom(uri)
+        } else if (search != null) {
+            start(search)
         } else if (deckName != null) {
             start("deck:\"${AnkiPlusLogic.escapeQuery(deckName)}\"")
         } else {
@@ -1927,6 +1930,9 @@ class QuizActivity : AppCompatActivity() {
     companion object {
         /** Full deck name: when present the quiz starts straight away for that deck. */
         const val EXTRA_DECK_NAME = "ankiplus_deck_name"
+
+        /** An Anki search, such as a CEFR tag, to quiz on instead of a deck. */
+        const val EXTRA_SEARCH = "ankiplus_search"
         private const val MAX_QUIZ_CHARS = 2_000_000
 
         /** Timed exam: total time is this many seconds for every question in the quiz. */

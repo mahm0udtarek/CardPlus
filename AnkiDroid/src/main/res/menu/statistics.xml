@@ -9,6 +9,11 @@
     xmlns:tools="http://schemas.android.com/tools">
 
         <item
+            android:id="@+id/action_cefr_progress"
+            tools:title="CEFR progress"
+            app:showAsAction="never"/>
+
+        <item
             android:id="@+id/action_export_stats"
             tools:title="Save PDF"
             android:icon="@drawable/ic_export_file"

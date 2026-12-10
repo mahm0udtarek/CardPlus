@@ -20,4 +20,13 @@
     <string name="ankiplus_english_translate_ai">Translate with AI</string>
     <string name="ankiplus_english_voice_us">US</string>
     <string name="ankiplus_english_voice_uk">UK</string>
+    <!-- CardPlus: the CEFR progress card -->
+    <string name="ankiplus_cefr_title">CEFR progress</string>
+    <string name="ankiplus_cefr_tracked">words</string>
+    <string name="ankiplus_cefr_learning">learning</string>
+    <string name="ankiplus_cefr_mastered">mastered</string>
+    <string name="ankiplus_cefr_level_detail">%1$d cards · %2$d mastered</string>
+    <string name="ankiplus_cefr_empty">No CEFR tags yet. Save a CardPlus English note with a level and it shows up here.</string>
+    <string name="ankiplus_cefr_practice">Practice %1$s Quiz</string>
+    <string name="ankiplus_cefr_review">Review %1$s Cards</string>
 </resources>
