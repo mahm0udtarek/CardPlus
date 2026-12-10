@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- CardPlus: the one-tap dictionary fill on the Word field of a CardPlus English note -->
+    <string name="ankiplus_english_autofill">Auto-fill</string>
+    <string name="ankiplus_english_autofill_working">Looking up</string>
+    <string name="ankiplus_english_autofill_empty">Type the word first</string>
+    <string name="ankiplus_english_autofill_missing">No entry found for "%1$s"</string>
+    <string name="ankiplus_english_autofill_filled">Filled %1$d fields</string>
+    <string name="ankiplus_english_autofill_complete">Nothing left to fill</string>
+    <string name="ankiplus_english_autofill_replace_title">Replace what you typed?</string>
+    <string name="ankiplus_english_autofill_replace_message">These fields already have text: %1$s. Replace them with the dictionary entry?</string>
+    <string name="ankiplus_english_autofill_replace">Replace</string>
+</resources>

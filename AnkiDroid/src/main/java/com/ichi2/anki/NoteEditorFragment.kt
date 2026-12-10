@@ -113,6 +113,12 @@ import com.ichi2.anki.dialogs.startDeckSelection
 import com.ichi2.anki.dialogs.tags.TagsDialogFactory
 import com.ichi2.anki.dialogs.tags.TagsDialogListener
 import com.ichi2.anki.english.CefrTags
+import com.ichi2.anki.english.EnglishAutoFill
+import com.ichi2.anki.english.EnglishDictionaryRepository
+import com.ichi2.anki.english.EnglishNoteType
+import com.ichi2.anki.english.FieldFill
+import com.ichi2.anki.english.LookupResult
+import com.ichi2.anki.english.WordEntry
 import com.ichi2.anki.exception.toBytesShortString
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.libanki.CardId
@@ -2008,8 +2014,98 @@ class NoteEditorFragment :
                 getString(CommonString.note_editor_toggle_sticky, editLineView.name)
 
             editLineView.isVisible = i !in indicesToHide
+            wireEnglishAutoFill(editLineView, i)
             fieldsLayoutContainer!!.addView(editLineView)
         }
+    }
+
+    private var englishLookup: EnglishDictionaryRepository? = null
+
+    private fun englishRepository(): EnglishDictionaryRepository =
+        englishLookup ?: EnglishDictionaryRepository(requireContext()).also { englishLookup = it }
+
+    /**
+     * CardPlus: puts the Auto-fill pill on the Word field of a CardPlus English note and nowhere
+     * else, so every other note type keeps exactly the layout it had.
+     */
+    private fun wireEnglishAutoFill(
+        editLineView: FieldEditLine,
+        index: Int,
+    ) {
+        val pill = editLineView.binding.englishAutofill
+        val isEnglish = currentlySelectedNotetype?.name.equals(EnglishNoteType.NAME, ignoreCase = true)
+        if (!isEnglish || !EnglishNoteType.WORD.equals(editLineView.name, ignoreCase = true)) {
+            pill.isVisible = false
+            return
+        }
+        pill.isVisible = true
+        pill.setOnClickListener { runEnglishAutoFill(index, pill) }
+    }
+
+    private fun runEnglishAutoFill(
+        index: Int,
+        pill: TextView,
+    ) {
+        val word =
+            editFields
+                ?.getOrNull(index)
+                ?.text
+                ?.toString()
+                .orEmpty()
+        if (EnglishDictionaryRepository.clean(word).isEmpty()) {
+            showThemedToast(requireContext(), getString(R.string.ankiplus_english_autofill_empty), true)
+            return
+        }
+        val label = pill.text
+        pill.isEnabled = false
+        pill.text = getString(R.string.ankiplus_english_autofill_working)
+        lifecycleScope.launch {
+            val result = englishRepository().lookup(word)
+            pill.isEnabled = true
+            pill.text = label
+            when (result) {
+                is LookupResult.NotFound ->
+                    showThemedToast(
+                        requireContext(),
+                        getString(R.string.ankiplus_english_autofill_missing, result.word),
+                        true,
+                    )
+                is LookupResult.Found -> applyEnglishFills(result.entry)
+            }
+        }
+    }
+
+    /** Writes the entry into the fields that are empty, and asks before touching any that are not. */
+    private fun applyEnglishFills(entry: WordEntry) {
+        val fields = editFields ?: return
+        val names = currentlySelectedNotetype?.fields?.map { it.name } ?: return
+        val fills = EnglishAutoFill.plan(entry, names, fields.map { it.text?.toString().orEmpty() })
+        if (fills.isEmpty()) {
+            showThemedToast(requireContext(), getString(R.string.ankiplus_english_autofill_complete), false)
+            return
+        }
+        val empty = EnglishAutoFill.safe(fills)
+        empty.forEach { writeEnglishField(it) }
+        val replacing = EnglishAutoFill.replacing(fills)
+        if (replacing.isEmpty()) {
+            showThemedToast(requireContext(), getString(R.string.ankiplus_english_autofill_filled, empty.size), false)
+            return
+        }
+        MaterialAlertDialogBuilder(requireContext())
+            .setTitle(getString(R.string.ankiplus_english_autofill_replace_title))
+            .setMessage(
+                getString(
+                    R.string.ankiplus_english_autofill_replace_message,
+                    replacing.joinToString(", ") { it.field },
+                ),
+            ).setPositiveButton(getString(R.string.ankiplus_english_autofill_replace)) { _, _ ->
+                replacing.forEach { writeEnglishField(it) }
+            }.setNegativeButton(CommonString.dialog_cancel, null)
+            .show()
+    }
+
+    private fun writeEnglishField(fill: FieldFill) {
+        editFields?.getOrNull(fill.index)?.setText(fill.value)
     }
 
     private fun getActionModeCallback(
