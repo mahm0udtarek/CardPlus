@@ -112,6 +112,7 @@ import com.ichi2.anki.dialogs.registerDeckSelectedHandler
 import com.ichi2.anki.dialogs.startDeckSelection
 import com.ichi2.anki.dialogs.tags.TagsDialogFactory
 import com.ichi2.anki.dialogs.tags.TagsDialogListener
+import com.ichi2.anki.english.CefrTags
 import com.ichi2.anki.exception.toBytesShortString
 import com.ichi2.anki.libanki.Card
 import com.ichi2.anki.libanki.CardId
@@ -1349,6 +1350,8 @@ class NoteEditorFragment :
             // Check for Han Unification issues (Stage 1: detection only)
             checkForHanUnificationIssues()
             // Save tags to model
+            // keep the cefr::A1 .. cefr::C2 tag in step with the CEFR field
+            CefrTags.sync(editorNote!!, selectedTags!!)
             editorNote!!.setTagsFromStr(getColUnsafe, tagsAsString(selectedTags!!))
             val tags = JSONArray()
             for (t in selectedTags!!) {
@@ -1406,6 +1409,8 @@ class NoteEditorFragment :
                 return
             }
 
+            // keep the cefr::A1 .. cefr::C2 tag in step with the CEFR field
+            CefrTags.sync(editorNote!!, selectedTags!!)
             editorNote!!.setTagsFromStr(getColUnsafe, tagsAsString(selectedTags!!))
             changed = true
 
