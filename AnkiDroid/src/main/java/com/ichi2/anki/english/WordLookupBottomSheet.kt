@@ -36,7 +36,7 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        word = savedInstanceState?.getString(STATE_WORD) ?: arguments?.getString(STATE_WORD).orEmpty()
+        word = arguments?.getString(ARG_WORD).orEmpty()
     }
 
     override fun onCreateView(
@@ -120,7 +120,7 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
 
         val current = entry
         if (current == null) {
-            body.addView(AiUi.label(context, getString(R.string.ankiplus_english_lookup_none, word), 15f, AiUi.MUTED))
+            body.addView(AiUi.label(context, getString(R.string.ankiplus_english_autofill_missing, word), 15f, AiUi.MUTED))
             return
         }
         if (current.definitions.isNotEmpty()) {
@@ -245,14 +245,14 @@ class WordLookupBottomSheet : BottomSheetDialogFragment() {
     }
 
     companion object {
-        private const val STATE_WORD = "word"
+        private const val ARG_WORD = "word"
         private const val UTTERANCE = "cardplus-english-word"
         private const val HAIRLINE = 0x14FFFFFF
         private const val TRANSPARENT = 0x00000000
 
         fun newInstance(word: String): WordLookupBottomSheet =
             WordLookupBottomSheet().apply {
-                arguments = Bundle().apply { putString(STATE_WORD, word) }
+                arguments = Bundle().apply { putString(ARG_WORD, word) }
             }
     }
 }

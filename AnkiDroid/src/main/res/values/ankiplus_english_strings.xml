@@ -12,7 +12,6 @@
     <string name="ankiplus_english_autofill_replace">Replace</string>
     <!-- CardPlus: the word lookup sheet in the reviewer -->
     <string name="ankiplus_english_look_up">Look up</string>
-    <string name="ankiplus_english_lookup_none">No entry found for "%1$s"</string>
     <string name="ankiplus_english_definition">Definition</string>
     <string name="ankiplus_english_example">Example</string>
     <string name="ankiplus_english_synonyms">Synonyms</string>

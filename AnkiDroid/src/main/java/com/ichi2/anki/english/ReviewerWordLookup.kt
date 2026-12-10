@@ -64,13 +64,14 @@ object ReviewerWordLookup {
      */
     fun attachSelectionMenu(
         webView: WebView,
+        title: String,
         onWord: (String) -> Unit,
     ) {
         try {
             WebView::class
                 .java
                 .getMethod("setCustomSelectionActionModeCallback", ActionMode.Callback::class.java)
-                .invoke(webView, selectionCallback(webView, onWord))
+                .invoke(webView, selectionCallback(webView, title, onWord))
         } catch (e: Exception) {
             // A stable tag so a bug report shows this line: the reviewer keeps working without
             // the selection item, and the answer-side tap path is unaffected.
@@ -85,6 +86,7 @@ object ReviewerWordLookup {
      */
     fun selectionCallback(
         webView: WebView,
+        title: String,
         onWord: (String) -> Unit,
     ): ActionMode.Callback {
         val itemId = View.generateViewId()
@@ -99,7 +101,7 @@ object ReviewerWordLookup {
                 menu: Menu,
             ): Boolean {
                 if (menu.findItem(itemId) != null) return false
-                menu.add(Menu.NONE, itemId, 100, LOOK_UP)
+                menu.add(Menu.NONE, itemId, 100, title)
                 return true
             }
 
@@ -121,6 +123,5 @@ object ReviewerWordLookup {
         }
     }
 
-    private const val LOOK_UP = "Look up"
     private const val TAG = "CardPlusLookup"
 }
