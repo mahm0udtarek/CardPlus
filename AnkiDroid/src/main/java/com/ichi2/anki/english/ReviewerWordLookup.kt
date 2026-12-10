@@ -72,7 +72,9 @@ object ReviewerWordLookup {
                 .getMethod("setCustomSelectionActionModeCallback", ActionMode.Callback::class.java)
                 .invoke(webView, selectionCallback(webView, onWord))
         } catch (e: Exception) {
-            Timber.w(e, "could not add the Look up item to the selection menu")
+            // A stable tag so a bug report shows this line: the reviewer keeps working without
+            // the selection item, and the answer-side tap path is unaffected.
+            Timber.tag(TAG).w(e, "could not add the Look up item to the selection menu")
         }
     }
 
@@ -120,4 +122,5 @@ object ReviewerWordLookup {
     }
 
     private const val LOOK_UP = "Look up"
+    private const val TAG = "CardPlusLookup"
 }
