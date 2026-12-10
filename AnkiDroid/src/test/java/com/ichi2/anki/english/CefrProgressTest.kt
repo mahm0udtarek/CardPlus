@@ -18,7 +18,7 @@ class CefrProgressTest : JvmTest() {
         note.setField(EnglishNoteType.fieldIndex(notetype, EnglishNoteType.WORD), word)
         note.setField(EnglishNoteType.fieldIndex(notetype, EnglishNoteType.CEFR), cefr)
         CefrTags.tagFor(cefr)?.let { note.setTagsFromStr(col, it) }
-        col.addNote(note)
+        col.addNote(note, col.decks.selected())
         return note
     }
 
