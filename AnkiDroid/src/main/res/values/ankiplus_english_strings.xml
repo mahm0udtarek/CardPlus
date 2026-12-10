@@ -31,6 +31,5 @@
     <!-- CardPlus: the lookup sheet footer and the Basic-note menu entry -->
     <string name="ankiplus_english_add_to_deck">+ Add to English Deck</string>
     <string name="ankiplus_english_saved_to">Saved to %1$s</string>
-    <string name="ankiplus_english_pick_deck">Choose a deck</string>
-    <string name="ankiplus_english_default_deck">English Vocabulary</string>
+    <string name="ankiplus_english_pick_deck">Pick a deck for this word</string>
 </resources>
