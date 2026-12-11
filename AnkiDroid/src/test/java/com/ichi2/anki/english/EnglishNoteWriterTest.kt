@@ -35,7 +35,7 @@ class EnglishNoteWriterTest : JvmTest() {
             note.fields,
         )
         assertEquals(1, col.decks.allNamesAndIds().count { it.name == "English Vocabulary" }, "one deck, not a new one each time")
-        assertTrue(notetype.fields.isNotEmpty())
+        assertTrue(notetype.fields.size > 0)
     }
 
     @Test
