@@ -1853,6 +1853,8 @@ class CardBrowserTest : RobolectricTest() {
                     R.id.action_preview to true,
                     R.id.action_add_note_from_note_editor to false,
                     R.id.action_copy_note to true,
+                    // Auto-fill shows only for note types it can fill, so its visibility is not asserted
+                    R.id.action_english_autofill to null,
                     R.id.action_font_size to true,
                     R.id.action_capitalize to true,
                     R.id.action_toolbar_layout to true,
@@ -1896,6 +1898,8 @@ class CardBrowserTest : RobolectricTest() {
                     R.id.action_preview to true,
                     R.id.action_add_note_from_note_editor to false,
                     R.id.action_copy_note to true,
+                    // Auto-fill shows only for note types it can fill, so its visibility is not asserted
+                    R.id.action_english_autofill to null,
                     R.id.action_font_size to true,
                     R.id.action_capitalize to true,
                     R.id.action_toolbar_layout to true,
