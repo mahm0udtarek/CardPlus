@@ -41,6 +41,8 @@
     </plurals>
     <string name="ankiplus_quiz_next">Next</string>
     <string name="ankiplus_quiz_finish">Finish</string>
+    <string name="ankiplus_ai_generate">Generate from PDF / Notes</string>
+    <string name="ankiplus_ai_settings">AI Study Generator Settings</string>
     <string name="ankiplus_quiz_import">Import quiz file</string>
     <string name="ankiplus_quiz_import_failed">Could not import this file</string>
     <string name="ankiplus_quiz_read_failed">Could not read the file.</string>
@@ -80,5 +82,49 @@
     <string name="ankiplus_quiz_missed_deck">Quiz missed: %1$s</string>
     <string name="ankiplus_quiz_more_glyph" translatable="false">⋮</string>
     <string name="ankiplus_compact_summary">%1$d/%2$d Today · Streak %3$d</string>
+    <string name="cardplus_about_attribution_title">Attribution and disclaimer</string>
+    <string name="cardplus_about_attribution"><![CDATA[CardPlus is an unofficial, modified version of <a href=\"%1$s\">AnkiDroid</a>, which is built on Anki. Original work copyright the AnkiDroid contributors and Ankitects Pty Ltd. CardPlus adds a new interface and an AI card generator. Changes are listed in the source code history.<br><br>CardPlus is not affiliated with, endorsed by or sponsored by AnkiDroid, Anki or Ankitects Pty Ltd. \"Anki\" and \"AnkiDroid\" are trademarks of their respective owners and are used here only to describe compatibility.<br><br>AnkiWeb is a third-party sync service operated independently by Ankitects Pty Ltd.]]></string>
+    <string name="cardplus_ai_disclaimer">AI-generated content may contain inaccuracies. Review and edit cards before saving.</string>
+    <string name="cardplus_ai_report_action">Report this output</string>
+    <string name="cardplus_ai_report_title">Report this AI output</string>
+    <string name="cardplus_ai_report_message">The item is unchecked so it will not be saved. You can also open a public GitHub issue in the CardPlus project with the item text prefilled. You can edit or cancel it there before anything is sent. Nothing is sent from this app itself.</string>
+    <string name="cardplus_ai_report_exclude_only">Exclude only</string>
+    <string name="cardplus_ai_report_open_issue">Exclude and open issue</string>
+    <string name="cardplus_ai_report_excluded">Item excluded</string>
+    <string name="cardplus_ai_report_no_browser">No browser found to open the issue page</string>
+    <string name="cardplus_ai_report_issue_title">Offensive or harmful AI output</string>
+    <string name="cardplus_ai_report_issue_body">The AI generator produced this item:\n\n%1$s\n\nWhat is wrong with it:</string>
+    <string name="cardplus_privacy_title">Privacy policy</string>
+    <string name="cardplus_privacy_url" translatable="false">https://mahm0udtarek.github.io/CardPlus/privacy</string>
+    <string name="cardplus_privacy_description"><![CDATA[How CardPlus handles your data: <a href="%1$s">mahm0udtarek.github.io/CardPlus/privacy</a>]]></string>
+    <string name="cardplus_backup_title" maxLength="28">Back up to a folder</string>
+    <string name="cardplus_backup_intro">Writes a copy of your deck and your quizzes into a folder you choose, such as one on your SD card or in your own cloud folder. Nothing is uploaded by CardPlus.</string>
+    <string name="cardplus_backup_include">WHAT TO INCLUDE</string>
+    <string name="cardplus_backup_deck_check">Deck package (.apkg)</string>
+    <string name="cardplus_backup_quizzes_check">Quizzes and their progress</string>
+    <string name="cardplus_backup_deck_none">All decks, the whole collection will be exported</string>
+    <string name="cardplus_backup_deck_value">Deck: %1$s</string>
+    <string name="cardplus_backup_change_deck">Change deck</string>
+    <string name="cardplus_backup_all_decks">Every deck</string>
+    <string name="cardplus_backup_choose_deck">Deck to back up</string>
+    <string name="cardplus_backup_where">WHERE</string>
+    <string name="cardplus_backup_no_folder">No folder chosen yet</string>
+    <string name="cardplus_backup_choose_folder">Choose folder</string>
+    <string name="cardplus_backup_run">Back up now</string>
+    <string name="cardplus_backup_working">Writing the backup…</string>
+    <string name="cardplus_backup_need_folder">Choose a folder first.</string>
+    <string name="cardplus_backup_need_what">Tick the deck, the quizzes, or both.</string>
+    <string name="cardplus_backup_done">Saved %1$s in %2$s</string>
+    <string name="cardplus_backup_failed">Backup failed: %1$s</string>
+    <string name="cardplus_backup_restore_heading">RESTORE</string>
+    <string name="cardplus_backup_restore_intro">Restores the quizzes from a quiz backup zip. A quiz already on the phone is never replaced: if the same id holds a different quiz, both are kept and the incoming one gets a new name.</string>
+    <string name="cardplus_backup_restore">Restore quizzes from a backup</string>
+    <string name="cardplus_backup_restoring">Reading the backup…</string>
+    <string name="cardplus_backup_restore_unreadable">That file could not be opened.</string>
+    <string name="cardplus_backup_restored">Restored %1$d quizzes.</string>
+    <string name="cardplus_backup_copied">%1$d were kept as new copies because a different quiz already used that id.</string>
+    <string name="cardplus_backup_unchanged">%1$d were already there and left alone.</string>
+    <string name="cardplus_backup_skipped">%1$d entries were skipped.</string>
+    <string name="cardplus_backup_restore_failed">Restore failed: %1$s</string>
 </resources>
 

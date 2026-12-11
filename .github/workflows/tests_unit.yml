@@ -22,6 +22,8 @@ on:
   schedule:
     - cron: "42 0 * * 2"
   pull_request:
+    # A markdown-only change cannot affect a unit test.
+    paths-ignore: ['**.md']
   push:
     # Ignore merge queue branches on push; avoids merge_group+push concurrency race since ref is same
     branches-ignore:
@@ -30,6 +32,7 @@ on:
       - 'dependabot/**'
       # Crowdin translations are already checked by the pull_request trigger.
       - 'i18n_sync'
+    paths-ignore: ['**.md']
   merge_group:
 
 permissions:

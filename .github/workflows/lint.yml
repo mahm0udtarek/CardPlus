@@ -3,6 +3,8 @@ name: 🛠️ Code Quality Checks
 on:
   workflow_dispatch:
   pull_request:
+    # A markdown-only change cannot affect any check this workflow runs.
+    paths-ignore: ['**.md']
   push:
     # Ignore merge queue branches on push; avoids merge_group+push concurrency race since ref is same
     branches-ignore:
@@ -11,6 +13,7 @@ on:
       - 'dependabot/**'
       # Crowdin translations are already checked by the pull_request trigger.
       - 'i18n_sync'
+    paths-ignore: ['**.md']
   merge_group:
 
 permissions:

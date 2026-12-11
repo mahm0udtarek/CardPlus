@@ -13,7 +13,6 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.commit
 import com.ichi2.anki.AnkiDroidApp
-import com.ichi2.anki.BuildConfig
 import com.ichi2.anki.CommonString
 import com.ichi2.anki.R
 import com.ichi2.anki.analytics.AnalyticsDialogFragment
@@ -148,7 +147,6 @@ class HelpDialog : AnalyticsDialogFragment() {
             val actualMenuItems =
                 supportMenuItems
                     .filterNot { it.action is Rate && !canRateApp }
-                    .filterNot { it.analyticsId == LinkAction.OPENED_DONATE && !BuildConfig.SHOW_DONATE_LINKS }
             return HelpDialog().apply {
                 arguments =
                     Bundle().apply {
@@ -228,12 +226,6 @@ internal val mainHelpMenuItems =
             id = 2,
         ),
         HelpItem(
-            titleResId = CommonString.help_title_community,
-            iconResId = R.drawable.ic_people_black_24dp,
-            analyticsId = LinkAction.OPENED_COMMUNITY,
-            id = 3,
-        ),
-        HelpItem(
             titleResId = CommonString.help_title_privacy,
             iconResId = R.drawable.ic_baseline_privacy_tip_24,
             analyticsId = LinkAction.OPENED_PRIVACY,
@@ -245,13 +237,6 @@ internal val mainHelpMenuItems =
 @VisibleForTesting(otherwise = VisibleForTesting.PRIVATE)
 internal val supportMenuItems =
     arrayOf(
-        HelpItem(
-            titleResId = CommonString.help_item_support_opencollective_donate,
-            iconResId = R.drawable.ic_round_favorite_24,
-            analyticsId = LinkAction.OPENED_DONATE,
-            id = 5,
-            action = OpenUrlResource(R.string.link_opencollective_donate),
-        ),
         HelpItem(
             titleResId = CommonString.multimedia_editor_trans_translate,
             iconResId = R.drawable.ic_language_black_24dp,
@@ -318,76 +303,12 @@ internal val childHelpMenuItems =
             action = OpenUrlResource(R.string.link_ankidroid_faq),
         ),
         HelpItem(
-            titleResId = CommonString.help_item_mailing_list,
-            iconResId = R.drawable.ic_email_black_24dp,
-            analyticsId = LinkAction.OPENED_MAILING_LIST,
-            id = 200,
-            parentId = 2,
-            action = OpenUrlResource(R.string.link_forum),
-        ),
-        HelpItem(
             titleResId = CommonString.help_item_report_bug,
             iconResId = R.drawable.ic_bug_report_black_24dp,
             analyticsId = LinkAction.OPENED_REPORT_BUG,
             id = 201,
             parentId = 2,
             action = OpenUrl(AnkiDroidApp.feedbackUrl),
-        ),
-        HelpItem(
-            titleResId = CommonString.help_title_send_exception,
-            iconResId = R.drawable.ic_round_assignment_24,
-            analyticsId = LinkAction.EXCEPTION_REPORT,
-            id = 202,
-            parentId = 2,
-            action = SendReport,
-        ),
-        HelpItem(
-            titleResId = CommonString.help_item_anki_forums,
-            iconResId = R.drawable.ic_forum_black_24dp,
-            analyticsId = LinkAction.OPENED_ANKI_FORUMS,
-            id = 300,
-            parentId = 3,
-            action = OpenUrlResource(R.string.link_anki_forum),
-        ),
-        HelpItem(
-            titleResId = CommonString.help_item_mailing_list,
-            iconResId = R.drawable.ic_email_black_24dp,
-            analyticsId = LinkAction.OPENED_MAILING_LIST,
-            id = 301,
-            parentId = 3,
-            action = OpenUrlResource(R.string.link_forum),
-        ),
-        HelpItem(
-            titleResId = CommonString.help_item_reddit,
-            iconResId = R.drawable.ic_link,
-            analyticsId = LinkAction.OPENED_REDDIT,
-            id = 302,
-            parentId = 3,
-            action = OpenUrlResource(R.string.link_reddit),
-        ),
-        HelpItem(
-            titleResId = CommonString.help_item_discord,
-            iconResId = R.drawable.ic_link,
-            analyticsId = LinkAction.OPENED_DISCORD,
-            id = 303,
-            parentId = 3,
-            action = OpenUrlResource(R.string.link_discord),
-        ),
-        HelpItem(
-            titleResId = CommonString.help_item_facebook,
-            iconResId = R.drawable.ic_link,
-            analyticsId = LinkAction.OPENED_FACEBOOK,
-            id = 304,
-            parentId = 3,
-            action = OpenUrlResource(R.string.link_facebook),
-        ),
-        HelpItem(
-            titleResId = CommonString.help_item_twitter,
-            iconResId = R.drawable.ic_link,
-            analyticsId = LinkAction.OPENED_TWITTER,
-            id = 305,
-            parentId = 3,
-            action = OpenUrlResource(R.string.link_twitter),
         ),
         HelpItem(
             titleResId = CommonString.help_item_ankidroid_privacy_policy,

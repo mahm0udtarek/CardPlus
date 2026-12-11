@@ -73,7 +73,7 @@
     <string name="card_browser_font_size" maxLength="41">Skalowanie czcionki przeglądania kart</string>
     <string name="card_browser_hide_media" maxLength="41">Wyświetlaj nazwy plików w przeglądarce kart</string>
     <string name="card_browser_hide_media_summary">Wyświetlaj nazwy plików dźwiękowych w polach pytanie/odpowiedź w przeglądarce kart</string>
-    <string name="col_path" maxLength="41">Katalog AnkiDroid</string>
+    <string name="col_path" maxLength="41">Katalog CardPlus</string>
     <string name="fullscreen_review" maxLength="41">Tryb pełnoekranowy</string>
     <string name="full_screen_off" comment="Value of the fullscreen mode preference meaning fullscreen is not used">Wyłączony</string>
     <string name="full_screen_system">Ukryj paski systemowe</string>
@@ -189,8 +189,8 @@
     </plurals>
     <string name="pref_keep_screen_on" maxLength="41">Utrzymuj włączony ekran</string>
     <string name="pref_keep_screen_on_summ">Zablokuj wyłącznik czasowy ekranu</string>
-    <string name="enable_api_title" maxLength="41">Zezwól na AnkiDroid API</string>
-    <string name="enable_api_summary">Pozwól innym aplikacjom na podłączanie do AnkiDroid i zapisywanie oraz odczyt danych bez Twojej ingerencji</string>
+    <string name="enable_api_title" maxLength="41">Zezwól na CardPlus API</string>
+    <string name="enable_api_summary">Pozwól innym aplikacjom na podłączanie do CardPlus i zapisywanie oraz odczyt danych bez Twojej ingerencji</string>
     <string name="custom_buttons" maxLength="41">Przyciski paska aplikacji</string>
     <string name="custom_buttons_summary">Ustaw, które akcje pokażą się na pasku aplikacji</string>
     <string name="custom_buttons_setting_always_show">Zawsze pokazuj</string>
@@ -200,7 +200,7 @@
     <string name="reset_settings_to_default">Przywróć ustawienia domyślne</string>
     <string name="reset">Zresetuj</string>
     <string name="thirdparty_apps_title" maxLength="41">API aplikacji stron trzecich</string>
-    <string name="thirdparty_apps_summary">Zobacz listę aplikacji, które używają API AnkiDroid takie jak słowniki lub narzędzia.</string>
+    <string name="thirdparty_apps_summary">Zobacz listę aplikacji, które używają API CardPlus takie jak słowniki lub narzędzia.</string>
     <string name="pref_controls_reviews_tab" maxLength="41" comment="Name of the tab to configure controls for the reviews screen">Powtórki</string>
     <string name="pref_controls_previews_tab" maxLength="41" comment="Name of the tab to configure controls for the previews screen">Podgląd</string>
     <string name="toggle_backside_only" maxLength="41" comment="Control setting that toggles \'Backside only\' in the previews screen">Przełącz tylko do tyłu</string>
@@ -316,9 +316,6 @@
     <string name="deck_conf_general" maxLength="41" comment="Label of the submenu for the general options of new deck">Ogólne</string>
     <string name="deck_conf_cram_search" maxLength="41" comment="Label of a text field that contains a search query.">Szukaj</string>
     <!-- analytics options -->
-    <string name="analytics_dialog_title">Pomóż ulepszyć AnkiDroid!</string>
-    <string name="analytics_title" maxLength="41">Udostępnij użycie aplikacji</string>
-    <string name="analytics_summ">Możesz ulepszyć AnkiDroid, pomagając zespołowi programistów zobaczyć jakie funkcje są najczęściej używane</string>
     <string name="note_editor_replace_newlines" maxLength="41">Zastąp nowe wiersze przez HTML</string>
     <string name="note_editor_replace_newlines_summ">In the note editor, convert any instances of &lt;br&gt; to newlines when editing a card.</string>
     <string name="type_in_answer_focus" maxLength="41">Zaznacz pole „podaj odpowiedź”</string>
@@ -327,12 +324,12 @@
     <string name="open_changelog">Otwórz listę zmian w programie</string>
     <string name="pref_cat_about_title" maxLength="41">O programie</string>
     <string name="contributors_title">Współtwórcy</string>
-    <string name="about_contributors_description"><![CDATA[To są nasi wspaniali <a href=\"%1$s\">współtwórcy</a>. Możesz również pomóc AnkiDroid poprzez programowanie, tłumaczenie, darowiznę i <a href=\"%2$s\">więcej</a>!]]></string>
-    <string name="about_contributors_description_no_donate"><![CDATA[To są nasi wspaniali <a href=\"%1$s\">współtwórcy</a>. Możesz również pomóc AnkiDroid poprzez programowanie, tłumaczenie, darowiznę i <a href=\"%2$s\">więcej</a>!]]></string>
+    <string name="about_contributors_description"><![CDATA[To są nasi wspaniali <a href=\"%1$s\">współtwórcy</a>. Możesz również pomóc CardPlus poprzez programowanie, tłumaczenie, darowiznę i <a href=\"%2$s\">więcej</a>!]]></string>
+    <string name="about_contributors_description_no_donate"><![CDATA[To są nasi wspaniali <a href=\"%1$s\">współtwórcy</a>. Możesz również pomóc CardPlus poprzez programowanie, tłumaczenie, darowiznę i <a href=\"%2$s\">więcej</a>!]]></string>
     <string name="license">Licencja</string>
-    <string name="license_description"><![CDATA[AnkiDroid jest wydawany na licencji <a href=\"%1$s\">GPL-3.0</a> i <a href=\"%2$s\">AGPL-3.0</a> z kodem źródłowym dostępnym <a href=\"%3$s\">na GitHubie</a>]]></string>
-    <string name="other_licenses"><![CDATA[AnkiDroid używa również bibliotek i ikon firm trzecich, które są licencjonowane na podstawie <a href=\"%1$s\">licencji</a> open source ]]></string>
-    <string name="donate_description"><![CDATA[Możesz wspierać rozwój AnkiDroid <a href=\"%1$s\">darowizną</a>. Jesteśmy wdzięczni za każdą kwotę.]]></string>
+    <string name="license_description"><![CDATA[CardPlus jest wydawany na licencji <a href=\"%1$s\">GPL-3.0</a> i <a href=\"%2$s\">AGPL-3.0</a> z kodem źródłowym dostępnym <a href=\"%3$s\">na GitHubie</a>]]></string>
+    <string name="other_licenses"><![CDATA[CardPlus używa również bibliotek i ikon firm trzecich, które są licencjonowane na podstawie <a href=\"%1$s\">licencji</a> open source ]]></string>
+    <string name="donate_description"><![CDATA[Możesz wspierać rozwój CardPlus <a href=\"%1$s\">darowizną</a>. Jesteśmy wdzięczni za każdą kwotę.]]></string>
     <!-- Controls -->
     <string name="binding_add_gesture">Dodaj gest</string>
     <string name="binding_add_key">Dodaj klawisz</string>
@@ -367,7 +364,7 @@
     <string name="bindings_already_bound">Już przypisane do %s</string>
     <!-- Advanced -->
     <string name="pref_cat_experimental" maxLength="41" tools:ignore="UnusedResources">Eksperymentalne</string>
-    <string name="readtext_deprecation_warn">AnkiDroid wprowadził lepszy mechanizm TTS, który jest kompatybilny z innymi klientami Anki i zawiera więcej głosów i ulepszeń w odtwarzaniu języków!\n\nZaktualizuj tak szybko jak to możliwe, ponieważ to ustawienie wkrótce zniknie</string>
+    <string name="readtext_deprecation_warn">CardPlus wprowadził lepszy mechanizm TTS, który jest kompatybilny z innymi klientami Anki i zawiera więcej głosów i ulepszeń w odtwarzaniu języków!\n\nZaktualizuj tak szybko jak to możliwe, ponieważ to ustawienie wkrótce zniknie</string>
     <string name="readtext_reviewer_warn" tools:ignore="UnusedResources">Uaktualnij do nowego formatu przetwarzania tekstu na mowę</string>
     <string name="allow_templates_to_record_audio" maxLength="41">Allow templates to record audio</string>
     <string name="template_is_trying_to_record_audio">This template is trying to record audio</string>
@@ -380,9 +377,9 @@
          #################################### Backup options ###################################
          ####################################################################################### -->
     <string name="pref__backups_help__summary"><![CDATA[
-        AnkiDroid okresowo wykonuje kopię zapasową twojej kolekcji.
+        CardPlus okresowo wykonuje kopię zapasową twojej kolekcji.
         Po utworzeniu kopii zapasowych starszych niż dwa dni
-        AnkiDroid rozpocznie usuwanie niektórych z nich, aby zwolnić miejsce na dysku.
+        CardPlus rozpocznie usuwanie niektórych z nich, aby zwolnić miejsce na dysku.
         <br><br>
         Zauważ, że pliki multimedialne nie wchodzą w skład są kopii zapasowej.
         Dla bezpieczeństwa synchronizuj swoją kolekcję lub wykonaj kopię zapasową – eksport.

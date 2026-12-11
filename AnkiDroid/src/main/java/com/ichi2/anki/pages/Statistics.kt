@@ -18,6 +18,7 @@ import com.ichi2.anki.common.time.getTimestamp
 import com.ichi2.anki.databinding.PageStatisticsBinding
 import com.ichi2.anki.dialogs.registerDeckSelectedHandler
 import com.ichi2.anki.dialogs.startDeckSelection
+import com.ichi2.anki.english.CefrProgressSheet
 import com.ichi2.anki.launchCatchingTask
 import com.ichi2.anki.model.SelectableDeck
 import com.ichi2.anki.snackbar.showSnackbar
@@ -83,6 +84,9 @@ class Statistics : PageFragment(R.layout.page_statistics) {
             setOnMenuItemClickListener { item ->
                 if (item.itemId == R.id.action_export_stats) {
                     exportWebViewContentAsPDF()
+                }
+                if (item.itemId == R.id.action_cefr_progress) {
+                    CefrProgressSheet.newInstance().show(parentFragmentManager, "cardplus-cefr-progress")
                 }
                 true
             }

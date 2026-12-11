@@ -15,7 +15,9 @@ import android.text.Html
 import android.text.TextUtils
 import android.view.Gravity
 import android.view.HapticFeedbackConstants
+import android.view.MotionEvent
 import android.view.View
+import android.view.ViewConfiguration
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.PopupMenu
@@ -38,6 +40,8 @@ import com.google.android.material.color.MaterialColors
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.ichi2.anki.CollectionManager.withCol
 import com.ichi2.anki.common.utils.android.showThemedToast
+import com.ichi2.anki.english.WordLookupBottomSheet
+import com.ichi2.anki.english.WordUnderTap
 import com.ichi2.utils.openInputStreamSafe
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -153,6 +157,8 @@ class QuizActivity : AppCompatActivity() {
         registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) importFrom(uri)
         }
+    private val aiGenerate =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { chooseDeck() }
 
     private fun plain(html: String): String = Html.fromHtml(html, Html.FROM_HTML_MODE_LEGACY).toString().trim()
 
@@ -393,6 +399,7 @@ class QuizActivity : AppCompatActivity() {
             insets
         }
         setContentView(frame)
+        enableWordLookup(questionView, explanationView)
         if (session.restored) {
             // A session was running when this activity was last destroyed: put it back as it was.
             restoreSession()
@@ -400,13 +407,48 @@ class QuizActivity : AppCompatActivity() {
         }
         val uri = intent?.data
         val deckName = intent?.getStringExtra(EXTRA_DECK_NAME)
+        val search = intent?.getStringExtra(EXTRA_SEARCH)
         if (uri != null) {
             importFrom(uri)
+        } else if (search != null) {
+            start(search)
         } else if (deckName != null) {
             start("deck:\"${AnkiPlusLogic.escapeQuery(deckName)}\"")
         } else {
             chooseDeck()
         }
+    }
+
+    /**
+     * CardPlus: tap a word in the question or the explanation and the lookup sheet opens. The
+     * listener returns false so scrolling, links and the existing click handlers keep working.
+     */
+    private fun enableWordLookup(vararg views: TextView) {
+        val slop = ViewConfiguration.get(this).scaledTouchSlop
+        for (view in views) {
+            var downX = 0f
+            var downY = 0f
+            view.setOnTouchListener { v, event ->
+                when (event.actionMasked) {
+                    MotionEvent.ACTION_DOWN -> {
+                        downX = event.x
+                        downY = event.y
+                    }
+                    MotionEvent.ACTION_UP -> {
+                        val moved = kotlin.math.abs(event.x - downX) > slop || kotlin.math.abs(event.y - downY) > slop
+                        if (!moved && v is TextView) {
+                            WordUnderTap.wordAt(v, event.x, event.y)?.let { tapped -> showWordLookup(tapped) }
+                        }
+                    }
+                }
+                false
+            }
+        }
+    }
+
+    private fun showWordLookup(word: String) {
+        if (isFinishing || supportFragmentManager.isStateSaved) return
+        WordLookupBottomSheet.newInstance(word).show(supportFragmentManager, "cardplus-word-lookup")
     }
 
     private fun chooseDeck() {
@@ -428,6 +470,11 @@ class QuizActivity : AppCompatActivity() {
                 }
             optionsBox.removeAllViews()
             optionsBox.addView(button(getString(R.string.ankiplus_quiz_all_decks), true) { start("") })
+            optionsBox.addView(
+                button(getString(R.string.ankiplus_ai_generate), true) {
+                    aiGenerate.launch(android.content.Intent(this@QuizActivity, com.ichi2.anki.aigen.AiGeneratorActivity::class.java))
+                },
+            )
             optionsBox.addView(button(getString(R.string.ankiplus_quiz_import), false) { pickFile.launch(arrayOf("*/*")) })
             addSavedQuizzes()
             if (decks.isNotEmpty()) {
@@ -1883,6 +1930,9 @@ class QuizActivity : AppCompatActivity() {
     companion object {
         /** Full deck name: when present the quiz starts straight away for that deck. */
         const val EXTRA_DECK_NAME = "ankiplus_deck_name"
+
+        /** An Anki search, such as a CEFR tag, to quiz on instead of a deck. */
+        const val EXTRA_SEARCH = "ankiplus_search"
         private const val MAX_QUIZ_CHARS = 2_000_000
 
         /** Timed exam: total time is this many seconds for every question in the quiz. */

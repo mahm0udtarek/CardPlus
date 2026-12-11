@@ -36,7 +36,7 @@ object DebugInfoService {
             }
         val debugInfo =
             """
-            AnkiDroid Version = $pkgVersionName (${BuildConfig.GIT_COMMIT_HASH})
+            CardPlus Version = $pkgVersionName (${BuildConfig.GIT_COMMIT_HASH})
             Backend Version = ${BuildConfig.BACKEND_VERSION} (${BackendBuildConfig.ANKI_DESKTOP_VERSION} ${BackendBuildConfig.ANKI_COMMIT_HASH})
             Android Version = ${Build.VERSION.RELEASE} (SDK ${Build.VERSION.SDK_INT})
             ProductFlavor = ${BuildConfig.FLAVOR}
